@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caraïbes et Cap-Vert : escales entre l'Afrique et l'Amérique</title>
+<style>
+:root {
+  --bg: #050814;
+  --bg-card: #0d1022;
+  --accent: #ffb347;
+  --accent-soft: rgba(255, 179, 71, .15);
+  --text-main: #f5f5f7;
+  --text-muted: #a7a9c4;
+  --faint: #7b7d9c;
+  --border-subtle: #24263b;
+  --fait: #8fc79a;   --fait-soft: rgba(143, 199, 154, .14);
+  --debat: #e0b45c;  --debat-soft: rgba(224, 180, 92, .14);
+  --hyp: #b39ddb;    --hyp-soft: rgba(179, 157, 219, .14);
+  --vfaux: #ef6f6c;  --vfaux-soft: rgba(239, 111, 108, .14);
+  --vmythe: #6db3f2; --vmythe-soft: rgba(109, 179, 242, .14);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg) radial-gradient(circle at top, #1b2340 0, #050814 55%) no-repeat fixed;
+  color: var(--text-main);
+  line-height: 1.65;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--accent); color: #1a1204; padding: .4rem .8rem; z-index: 99; }
+.skip:focus { left: .5rem; top: .5rem; }
+
+nav.top {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; align-items: center; gap: .9rem;
+  padding: .55rem .95rem;
+  background: rgba(5, 8, 20, .86);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+nav.top .brand { font-weight: 700; font-size: .92rem; color: var(--text-main); letter-spacing: .04em; white-space: nowrap; }
+nav.top .brand span { color: var(--accent); }
+nav.top .links { display: flex; gap: .85rem; margin-left: auto; font-size: .84rem; }
+nav.top .links a { color: var(--text-muted); padding: .2rem 0; border-bottom: 2px solid transparent; }
+nav.top .links a:hover { color: var(--text-main); text-decoration: none; }
+nav.top .links a.on { color: var(--accent); border-bottom-color: var(--accent); }
+.menu-btn {
+  margin-left: .6rem; cursor: pointer; font-size: .82rem;
+  background: transparent; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 999px; padding: .32rem .8rem;
+}
+.menu-btn:hover { background: var(--accent-soft); }
+@media (max-width: 900px) {
+  nav.top .links { display: none; }
+  .menu-btn { margin-left: auto; }
+}
+
+#megaMenu {
+  position: fixed; inset: 0; z-index: 70; display: none; overflow: auto;
+  background: rgba(5, 8, 20, .8); backdrop-filter: blur(10px);
+  padding: 4.6rem 1.2rem 2.4rem;
+}
+body.menu-open { overflow: hidden; }
+body.menu-open #megaMenu { display: block; }
+#megaMenu .inner { max-width: 940px; margin: 0 auto; }
+#megaMenu .close-menu {
+  position: fixed; top: .7rem; right: .95rem; z-index: 71; cursor: pointer;
+  background: var(--bg-card); color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 999px; padding: .32rem .85rem; font-size: .82rem;
+}
+#megaMenu h2 { font-size: .78rem; text-transform: uppercase; letter-spacing: .18em; color: var(--accent); margin: 1.6rem 0 .6rem; }
+#megaMenu ul { list-style: none; margin: 0; padding: 0; }
+#megaMenu li { margin: .3rem 0; }
+#megaMenu a { color: var(--text-main); font-size: 1rem; }
+#megaMenu a small { color: var(--faint); margin-left: .4rem; }
+#megaMenu .cols { display: grid; gap: 0 1.6rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+
+main#app { max-width: 940px; margin: 0 auto; padding: 4.8rem 1.1rem 3rem; }
+
+.hero { padding: 2.8rem 0 1.2rem; }
+.kicker {
+  font-size: .72rem; letter-spacing: .24em; text-transform: uppercase;
+  color: var(--accent); font-weight: 600;
+}
+.display {
+  font-size: clamp(2rem, 5.4vw, 3.25rem); line-height: 1.12;
+  font-weight: 700; margin: .55rem 0 .9rem; letter-spacing: -.01em;
+}
+.display .l2 { display: block; color: var(--accent); }
+.page-title { font-size: clamp(1.55rem, 4vw, 2.25rem); line-height: 1.18; font-weight: 700; margin: .45rem 0 .8rem; }
+.sub { color: var(--text-muted); max-width: 46rem; font-size: 1.05rem; margin: 0; }
+.lead { font-size: 1.04rem; color: var(--text-main); max-width: 46rem; }
+
+.btnrow { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.3rem; }
+.btn {
+  display: inline-block; padding: .55rem 1.05rem; border-radius: 999px;
+  border: 1px solid var(--accent); color: var(--accent);
+  font-size: .92rem; background: transparent;
+}
+.btn:hover { background: var(--accent-soft); text-decoration: none; }
+.btn.solid { background: var(--accent); color: #1a1204; font-weight: 600; }
+.btn.solid:hover { filter: brightness(1.08); }
+
+.section { margin: 2.4rem 0; }
+.card {
+  background: var(--bg-card); border: 1px solid var(--border-subtle);
+  border-radius: 14px; padding: 1.05rem 1.15rem;
+}
+.card h3 { margin: .2rem 0 .4rem; font-size: 1.02rem; }
+.card .num { color: var(--accent); font-weight: 700; font-size: .8rem; letter-spacing: .14em; }
+.grid2 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+.grid3 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); }
+.prose p { margin: .6rem 0; color: var(--text-muted); }
+.prose p.lead { color: var(--text-main); }
+.prose strong { color: var(--text-main); }
+.small { font-size: .84rem; color: var(--text-muted); }
+
+.crumbs { font-size: .78rem; color: var(--faint); margin: 0 0 1.1rem; }
+.crumbs a { color: var(--faint); }
+.crumbs a:hover { color: var(--accent); }
+
+.bt {
+  display: flex; align-items: center; gap: .7rem;
+  margin: 2.1rem 0 .9rem; font-size: .95rem; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--accent);
+}
+.bt::after { content: ""; flex: 1; height: 1px; background: var(--border-subtle); }
+
+.stamp {
+  display: inline-flex; align-items: center; gap: .32rem;
+  font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  padding: .13rem .55rem; border-radius: 999px; border: 1px solid; white-space: nowrap;
+}
+.stamp.fait  { color: var(--fait);  background: var(--fait-soft);  border-color: rgba(143,199,154,.4); }
+.stamp.debat { color: var(--debat); background: var(--debat-soft); border-color: rgba(224,180,92,.4); }
+.stamp.hyp   { color: var(--hyp);   background: var(--hyp-soft);   border-color: rgba(179,157,219,.4); }
+
+.claim {
+  border: 1px solid var(--border-subtle); border-left: 3px solid var(--faint);
+  border-radius: 12px; padding: .85rem 1rem; margin: .75rem 0;
+  background: rgba(13, 16, 34, .62);
+}
+.claim.fait  { border-left-color: var(--fait); }
+.claim.debat { border-left-color: var(--debat); }
+.claim.hyp   { border-left-color: var(--hyp); }
+.claim p { margin: .5rem 0 .2rem; color: var(--text-main); }
+.claim .srcs { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .55rem; }
+
+.badge {
+  display: inline-block; font-size: .68rem; padding: .1rem .5rem;
+  border-radius: 999px; background: rgba(167, 169, 196, .1);
+  color: var(--text-muted); border: 1px solid var(--border-subtle);
+}
+.badge b { color: var(--text-main); font-weight: 600; }
+
+.ph {
+  display: flex; gap: .9rem; align-items: flex-start; margin: .85rem 0;
+  border: 1px dashed rgba(255, 179, 71, .45); border-radius: 12px;
+  padding: .95rem 1rem; background: var(--accent-soft);
+}
+.ph svg { flex: none; color: var(--accent); opacity: .85; margin-top: .15rem; }
+.ph .cap { font-weight: 600; font-size: .92rem; }
+.ph .sug { font-size: .78rem; color: var(--text-muted); margin-top: .2rem; }
+
+.legend {
+  display: flex; flex-wrap: wrap; gap: .55rem 0.8rem; align-items: center;
+  margin: 1.1rem 0; padding: .6rem .85rem; font-size: .78rem; color: var(--text-muted);
+  border: 1px solid var(--border-subtle); border-radius: 12px;
+  background: rgba(13, 16, 34, .55);
+}
+
+.filters { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.1rem 0 1.3rem; }
+.chip {
+  display: inline-block; font-size: .78rem; padding: .28rem .75rem; border-radius: 999px;
+  border: 1px solid var(--border-subtle); color: var(--text-muted); background: transparent;
+}
+.chip:hover { color: var(--text-main); text-decoration: none; }
+.chip.on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+
+.timeline { list-style: none; margin: 1.2rem 0; padding: 0; border-left: 2px solid var(--border-subtle); }
+.timeline li { position: relative; margin: 0 0 1.15rem; padding: 0 0 0 1.25rem; }
+.timeline li::before {
+  content: ""; position: absolute; left: -6px; top: .5rem;
+  width: 10px; height: 10px; border-radius: 50%; background: var(--faint);
+}
+.timeline li.fait::before  { background: var(--fait); }
+.timeline li.debat::before { background: var(--debat); }
+.timeline li.hyp::before   { background: var(--hyp); }
+.timeline .an { font-weight: 700; color: var(--accent); margin-right: .5rem; }
+.timeline .tt { font-weight: 600; }
+.timeline p { margin: .25rem 0 .35rem; color: var(--text-muted); font-size: .92rem; }
+.timeline .meta { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
+
+.mapwrap { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: .8rem; }
+.mapwrap svg { width: 100%; height: auto; display: block; }
+.zone { cursor: pointer; }
+.zone .dot { transition: filter .2s, stroke .2s; }
+.zone:hover .dot { filter: brightness(1.45); }
+.zone.sel .dot { stroke: var(--accent); stroke-width: 2.4; }
+.zone text { pointer-events: none; }
+.zonebtns { display: flex; flex-wrap: wrap; gap: .45rem; margin: .9rem 0; }
+
+table.tbl { width: 100%; border-collapse: collapse; font-size: .87rem; margin: .8rem 0; }
+.tbl th { text-align: left; color: var(--accent); font-weight: 600; padding: .5rem .55rem; border-bottom: 1px solid var(--accent); }
+.tbl td { padding: .5rem .55rem; border-bottom: 1px solid var(--border-subtle); color: var(--text-muted); vertical-align: top; }
+.tbl td:first-child { color: var(--text-main); font-weight: 600; }
+.tbl tr:hover td { background: rgba(255, 179, 71, .05); }
+.tblwrap { overflow-x: auto; }
+.tblnote { margin-top: .5rem; }
+
+.chartbox {
+  position: relative; height: 240px; margin: .8rem 0;
+  background: rgba(13, 16, 34, .6); border: 1px solid var(--border-subtle);
+  border-radius: 12px; padding: .75rem;
+}
+
+.pn-nav {
+  display: flex; justify-content: space-between; align-items: center; gap: .8rem;
+  margin-top: 2.6rem; padding-top: 1.1rem; border-top: 1px solid var(--border-subtle);
+  font-size: .88rem;
+}
+.pn-nav a { color: var(--accent); }
+.pn-nav .mid { color: var(--faint); }
+.pn-nav .lbl { display: block; font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; color: var(--faint); }
+.pn-nav .prev { text-align: left; } .pn-nav .next { text-align: right; }
+
+.verdict {
+  display: inline-block; font-size: .68rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: .13rem .55rem; border-radius: 6px; border: 1px solid;
+}
+.verdict.faux   { color: var(--vfaux);  background: var(--vfaux-soft);  border-color: rgba(239,111,108,.4); }
+.verdict.nuance { color: var(--debat);  background: var(--debat-soft);  border-color: rgba(224,180,92,.4); }
+.verdict.mythe  { color: var(--vmythe); background: var(--vmythe-soft); border-color: rgba(109,179,242,.4); }
+
+.idee { margin: .85rem 0; }
+.idee .head { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin-bottom: .35rem; }
+.idee .q { font-weight: 600; font-size: .98rem; margin: .2rem 0; }
+.idee p.r { margin: .35rem 0 0; color: var(--text-muted); font-size: .92rem; }
+
+details.card { margin: .6rem 0; }
+details.card summary { cursor: pointer; font-weight: 600; color: var(--text-main); }
+details.card[open] summary { color: var(--accent); margin-bottom: .4rem; }
+details.card p { color: var(--text-muted); margin: .4rem 0 0; font-size: .93rem; }
+
+.search {
+  width: 100%; padding: .6rem .85rem; margin: .4rem 0 1rem;
+  border-radius: 10px; border: 1px solid var(--border-subtle);
+  background: rgba(13, 16, 34, .75); color: var(--text-main); font-size: .95rem;
+}
+.search::placeholder { color: var(--faint); }
+.gloss dt { font-weight: 700; color: var(--accent); margin-top: .9rem; }
+.gloss dd { margin: .15rem 0 0; color: var(--text-muted); font-size: .93rem; }
+
+.srclist { list-style: none; margin: .6rem 0; padding: 0; }
+.srclist li { margin: .45rem 0; color: var(--text-muted); font-size: .9rem; }
+
+.route-step { margin: 1rem 0; }
+.route-step .head { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.route-step .nnum {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 1.7rem; height: 1.7rem; border-radius: 50%;
+  background: var(--accent); color: #1a1204; font-weight: 700; font-size: .85rem;
+}
+.route-step h3 { margin: 0; font-size: 1.05rem; }
+.route-step .lieu { color: var(--faint); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+
+.fab { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; }
+.fab > button {
+  cursor: pointer; border-radius: 999px; padding: .55rem .95rem; font-size: .8rem;
+  background: var(--bg-card); color: var(--accent); border: 1px solid var(--accent);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .5);
+}
+.fab .panel {
+  display: none; position: absolute; right: 0; bottom: 3.1rem;
+  width: min(330px, 86vw); padding: .95rem 1rem;
+  background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .55); font-size: .82rem; color: var(--text-muted);
+}
+.fab.open .panel { display: block; }
+.fab .panel h3 { margin: 0 0 .5rem; font-size: .82rem; text-transform: uppercase; letter-spacing: .14em; color: var(--accent); }
+.fab .panel .row { display: flex; gap: .5rem; align-items: flex-start; margin: .5rem 0; }
+
+footer { border-top: 1px solid var(--border-subtle); margin-top: 3rem; padding: 2rem 1.1rem 5.5rem; font-size: .82rem; color: var(--text-muted); }
+footer .cols { max-width: 940px; margin: 0 auto; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+footer h3 { font-size: .72rem; text-transform: uppercase; letter-spacing: .16em; color: var(--accent); margin: 0 0 .55rem; }
+footer ul { list-style: none; margin: 0; padding: 0; }
+footer li { margin: .25rem 0; }
+footer a { color: var(--text-muted); }
+footer a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Aller au contenu</a>
+
+<nav class="top" aria-label="Navigation principale">
+  <a class="brand" href="#/" data-nav=""><span>✦</span> Escales atlantiques</a>
+  <div class="links">
+    <a href="#/ouverture" data-nav="ouverture">L'escale</a>
+    <a href="#/introduction" data-nav="introduction">Introduction</a>
+    <a href="#/chronologie" data-nav="chronologie">Chronologie</a>
+    <a href="#/carte" data-nav="carte">Carte</a>
+    <a href="#/route" data-nav="route">La route</a>
+    <a href="#/themes" data-nav="themes">Thèmes</a>
+    <a href="#/ressources" data-nav="ressources">Ressources</a>
+  </div>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="megaMenu">☰ Menu</button>
+</nav>
+
+<div id="megaMenu" role="dialog" aria-modal="true" aria-label="Plan de l'exposition">
+  <button class="close-menu" id="menuClose">✕ Fermer</button>
+  <div class="inner">
+    <div class="cols">
+      <div>
+        <h2>Les salles</h2>
+        <ul>
+          <li><a href="#/">Accueil <small>hall d'entrée</small></a></li>
+          <li><a href="#/ouverture">I · L'escale <small>Ribeira Grande, 1462</small></a></li>
+          <li><a href="#/introduction">II · Introduction <small>question et méthode</small></a></li>
+          <li><a href="#/chronologie">III · Chronologie <small>frise filtrable</small></a></li>
+          <li><a href="#/carte">IV · La carte <small>deux archipels, un océan</small></a></li>
+          <li><a href="#/route">V · La route de l'escale <small>récit-parcours</small></a></li>
+          <li><a href="#/themes">VI · Thèmes <small>neuf chapitres</small></a></li>
+          <li><a href="#/ressources">VII · Ressources <small>outils du visiteur</small></a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Les chapitres</h2>
+        <ul id="menuChapitres"></ul>
+      </div>
+      <div>
+        <h2>Ressources</h2>
+        <ul>
+          <li><a href="#/ressources/bibliotheque">Bibliothèque documentaire</a></li>
+          <li><a href="#/ressources/glossaire">Glossaire</a></li>
+          <li><a href="#/ressources/faq">Questions fréquentes</a></li>
+          <li><a href="#/ressources/idees">Idées reçues</a></li>
+          <li><a href="#/ressources/methode">Comment travaillent les historiens ?</a></li>
+          <li><a href="#/ressources/biblio">Bibliographie</a></li>
+        </ul>
+        <h2>Code de lecture</h2>
+        <div id="menuLegend"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="app" aria-live="polite"></main>
+
+<div class="fab" id="fab">
+  <button id="fabBtn" aria-expanded="false" aria-controls="fabPanel">✓ ≈ ? Légende</button>
+  <div class="panel" id="fabPanel" role="dialog" aria-label="Légende du code épistémique">
+    <h3>Trois statuts, trois tampons</h3>
+    <div class="row"><span class="stamp fait">✓ Fait établi</span><span>Convergence des sources disponibles.</span></div>
+    <div class="row"><span class="stamp debat">≈ Question débattue</span><span>Les spécialistes divergent sur les faits ou leur interprétation.</span></div>
+    <div class="row"><span class="stamp hyp">? Hypothèse</span><span>Piste plausible, non démontrée en l'état des sources.</span></div>
+    <p class="small" style="margin:.6rem 0 0">Les chiffres de l'exposition sont des ordres de grandeur, à vérifier avant tout réemploi.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="cols">
+    <div>
+      <h3>Avertissement épistémique</h3>
+      <p>Chaque affirmation porte un tampon : ✓ fait établi, ≈ question débattue, ? hypothèse. Les chiffres sont des ordres de grandeur issus d'estimations, jamais des comptages exacts. Cette exposition documentaire vise à comprendre plutôt qu'à convaincre : vérifiez les sources avant toute réutilisation.</p>
+    </div>
+    <div>
+      <h3>Plan de l'exposition</h3>
+      <ul>
+        <li><a href="#/">Accueil</a></li>
+        <li><a href="#/ouverture">I · L'escale</a></li>
+        <li><a href="#/introduction">II · Introduction</a></li>
+        <li><a href="#/chronologie">III · Chronologie</a></li>
+        <li><a href="#/carte">IV · La carte</a></li>
+        <li><a href="#/route">V · La route de l'escale</a></li>
+        <li><a href="#/themes">VI · Thèmes</a></li>
+        <li><a href="#/ressources">VII · Ressources</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Outils du visiteur</h3>
+      <ul>
+        <li><a href="#/ressources/glossaire">Glossaire</a></li>
+        <li><a href="#/ressources/idees">Idées reçues</a></li>
+        <li><a href="#trouillot">Les silences selon Trouillot</a></li>
+        <li><a href="#charte-tampons">La charte des tampons</a></li>
+        <li><a href="#/ressources/biblio">Bibliographie</a></li>
+      </ul>
+      <p style="margin-top:.8rem">Projet documentaire pédagogique. Illustrations : emplacements réservés uniquement, avec pistes de recherche libres de droits.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+"use strict";
+
+/* ============================================================
+   1. CODE ÉPISTÉMIQUE ET TYPES DE SOURCES
+   ============================================================ */
+const NIVEAUX = {
+  fait:  { sym: "✓", label: "Fait établi",       title: "Fait établi : convergence des sources disponibles" },
+  debat: { sym: "≈", label: "Question débattue", title: "Question débattue : les spécialistes divergent" },
+  hyp:   { sym: "?", label: "Hypothèse",         title: "Hypothèse : piste plausible, non démontrée" }
+};
+
+const TYPES_SOURCES = {
+  archive:      { label: "Archive" },
+  chronique:    { label: "Chronique" },
+  universitaire:{ label: "Travail universitaire" },
+  loi:          { label: "Texte juridique" },
+  stat:         { label: "Base de données" },
+  patrimoine:   { label: "Institution patrimoniale" },
+  presse:       { label: "Presse" },
+  temoignage:   { label: "Témoignage / tradition orale" }
+};
+
+const ROM = ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
+
+/* ============================================================
+   2. SALLES (accueil et menu)
+   ============================================================ */
+const SALLES = [
+  { r: "#/ouverture",    t: "L'escale",             d: "Ribeira Grande, 1462 : une halte de ravitaillement devient un monde." },
+  { r: "#/introduction", t: "Introduction",          d: "Pourquoi comparer Caraïbes et Cap-Vert ? La question, la méthode, la charte des tampons." },
+  { r: "#/chronologie",  t: "Chronologie",           d: "Quatre siècles et demi en une frise filtrable, jalon par jalon, tampon par tampon." },
+  { r: "#/carte",        t: "La carte",              d: "Deux archipels, une côte africaine, un océan : six fiches de territoire." },
+  { r: "#/route",        t: "La route de l'escale",  d: "Suivre un voyage négrier étape par étape, de Lisbonne aux Antilles." },
+  { r: "#/themes",       t: "Thèmes",                d: "Neuf chapitres transversaux : empires, langues, économies, mémoires." },
+  { r: "#/ressources",   t: "Ressources",            d: "Bibliothèque, glossaire, questions fréquentes, idées reçues, méthode, bibliographie." }
+];
+
+/* ============================================================
+   3. CHRONOLOGIE
+   ============================================================ */
+const CHRONO_CATS = {
+  explo:    "Explorations et contacts",
+  empires:  "Empires et rivalités",
+  traite:   "Traite et esclavage",
+  societes: "Sociétés et cultures",
+  abol:     "Abolitions",
+  souv:     "Souverainetés"
+};
+
+const CHRONO = [
+  { an: "1456-1462", titre: "Reconnaissance des îles du Cap-Vert", cat: "explo", n: "debat",
+    txt: "Des navigateurs au service du Portugal (Cadamosto, Diogo Gomes, António de Noli) atteignent l'archipel, alors sans population attestée. La date exacte et l'attribution de la première vue restent discutées entre les récits." },
+  { an: "1462", titre: "Peuplement de Ribeira Grande (Santiago)", cat: "explo", n: "fait",
+    txt: "Première implantation européenne durable sous les tropiques, futur pivot du commerce atlantique portugais." },
+  { an: "1466", titre: "Privilèges de traite pour Santiago", cat: "traite", n: "fait",
+    txt: "La couronne accorde aux habitants de Santiago le droit de commercer sur la côte de Guinée : l'archipel devient une plaque tournante de la traite." },
+  { an: "1492", titre: "Colomb atteint les Antilles", cat: "explo", n: "fait",
+    txt: "Arrivée aux Bahamas puis à Cuba et Hispaniola, îles peuplées par les Taïnos." },
+  { an: "1494", titre: "Traité de Tordesillas", cat: "empires", n: "fait",
+    txt: "Castille et Portugal se partagent les mondes à découvrir : les Antilles côté castillan, le Cap-Vert verrouillé côté portugais." },
+  { an: "v. 1500-1550", titre: "Effondrement démographique taïno", cat: "societes", n: "fait",
+    txt: "Violences, travail forcé et épidémies provoquent une chute massive de la population des Grandes Antilles. L'ampleur chiffrée reste débattue." },
+  { an: "1518", titre: "Licence pour la traite directe", cat: "traite", n: "fait",
+    txt: "Charles Quint autorise des convois directs d'Afrique vers les Amériques, prélude au contournement progressif de l'escale cap-verdienne." },
+  { an: "1585", titre: "Drake pille Ribeira Grande", cat: "empires", n: "fait",
+    txt: "Le corsaire anglais saccage la ville : l'archipel est convoité pour ses richesses de passage, jamais durablement disputé." },
+  { an: "1624-1635", titre: "Anglais et Français dans les Petites Antilles", cat: "empires", n: "fait",
+    txt: "Saint-Christophe, la Barbade, puis la Martinique et la Guadeloupe : les rivaux de l'Espagne s'installent dans l'arc antillais." },
+  { an: "1634-1636", titre: "Curaçao et Saint-Eustache néerlandaises", cat: "empires", n: "fait",
+    txt: "La Compagnie des Indes occidentales prend pied dans la Caraïbe : sel, bases navales, puis entrepôts de la traite." },
+  { an: "v. 1640-1660", titre: "Révolution sucrière à la Barbade", cat: "societes", n: "fait",
+    txt: "La canne à sucre transforme l'économie et la démographie des Petites Antilles : plantations, capitaux, déportations massives." },
+  { an: "1655", titre: "La Jamaïque devient anglaise", cat: "empires", n: "fait",
+    txt: "Prise sur l'Espagne, l'île devient un des grands centres sucriers et négriers de l'empire britannique." },
+  { an: "1685", titre: "Code Noir", cat: "traite", n: "fait",
+    txt: "L'édit royal français codifie l'esclavage dans les colonies : statut des personnes mises en esclavage, châtiments, conversions forcées." },
+  { an: "1697", titre: "Saint-Domingue devient française", cat: "empires", n: "fait",
+    txt: "Le traité de Ryswick cède à la France l'ouest d'Hispaniola, future colonie sucrière la plus riche du monde au XVIIIe siècle." },
+  { an: "1712", titre: "Cassard pille Ribeira Grande", cat: "empires", n: "fait",
+    txt: "Le raid français précipite le déclin de la vieille capitale au profit de Praia, officiellement promue en 1770." },
+  { an: "1776", titre: "Le premier salut de Saint-Eustache", cat: "empires", n: "fait",
+    txt: "Le fort néerlandais salue un navire des insurgés américains : l'île entrepôt, dite le Rocher d'or, est au cœur des circuits atlantiques." },
+  { an: "1791", titre: "Insurrection de Saint-Domingue", cat: "abol", n: "fait",
+    txt: "Le soulèvement des personnes mises en esclavage ouvre la Révolution haïtienne." },
+  { an: "1794", titre: "Première abolition française", cat: "abol", n: "fait",
+    txt: "La Convention abolit l'esclavage dans les colonies françaises, sous la pression des événements de Saint-Domingue." },
+  { an: "1802", titre: "Rétablissement par Bonaparte", cat: "abol", n: "fait",
+    txt: "L'esclavage est rétabli en Guadeloupe et maintenu en Martinique : l'abolition de 1794 est effacée." },
+  { an: "1804", titre: "Indépendance d'Haïti", cat: "souv", n: "fait",
+    txt: "Premier État né d'une révolution d'esclaves, deuxième indépendance des Amériques après les États-Unis." },
+  { an: "1807-1808", titre: "Interdiction de la traite (GB, USA)", cat: "abol", n: "fait",
+    txt: "Londres puis Washington prohibent le commerce transatlantique de captifs, sans abolir l'esclavage lui-même." },
+  { an: "1833-1838", titre: "Abolition britannique", cat: "abol", n: "fait",
+    txt: "Loi de 1833, application en 1834, suivie d'un apprentissage forcé jusqu'en 1838 et d'indemnités versées aux propriétaires." },
+  { an: "1836", titre: "Le Portugal interdit l'exportation d'esclaves", cat: "abol", n: "fait",
+    txt: "Le décret de Sá da Bandeira vise la traite dans l'empire portugais ; son application reste longtemps inégale." },
+  { an: "1848", titre: "Abolition française définitive", cat: "abol", n: "fait",
+    txt: "Le décret du 27 avril 1848, porté par Victor Schœlcher, abolit l'esclavage en Martinique, Guadeloupe et Guyane." },
+  { an: "1863-1873", titre: "Abolition néerlandaise", cat: "abol", n: "fait",
+    txt: "L'esclavage est aboli en 1863 dans les Antilles néerlandaises et au Suriname, avec dix ans de tutelle d'État au Suriname." },
+  { an: "1869-1878", titre: "Abolition portugaise graduelle", cat: "abol", n: "fait",
+    txt: "Décret de 1869 puis fin du statut transitoire des libertos : au Cap-Vert, la sortie d'esclavage s'étire sur une décennie." },
+  { an: "1873 / 1886", titre: "Porto Rico puis Cuba", cat: "abol", n: "fait",
+    txt: "L'Espagne abolit l'esclavage à Porto Rico en 1873 et à Cuba en 1886, dernière abolition antillaise." },
+  { an: "1898", titre: "Guerre hispano-américaine", cat: "empires", n: "fait",
+    txt: "L'Espagne perd Cuba et Porto Rico : les États-Unis deviennent une puissance caribéenne majeure." },
+  { an: "1946", titre: "Départementalisation", cat: "souv", n: "fait",
+    txt: "Martinique, Guadeloupe, Guyane et La Réunion deviennent des départements français, sur un rapport d'Aimé Césaire." },
+  { an: "1956", titre: "Fondation du PAIGC", cat: "souv", n: "fait",
+    txt: "Amílcar Cabral et ses compagnons créent le parti qui liera les luttes de la Guinée dite portugaise et du Cap-Vert." },
+  { an: "1962", titre: "Indépendances de la Jamaïque et de Trinité", cat: "souv", n: "fait",
+    txt: "Après l'échec de la Fédération des Indes occidentales, la décolonisation britannique s'accélère dans la Caraïbe." },
+  { an: "1973", titre: "Assassinat d'Amílcar Cabral", cat: "souv", n: "fait",
+    txt: "Le dirigeant du PAIGC est tué à Conakry ; la même année naît la CARICOM, communauté caribéenne." },
+  { an: "1975", titre: "Indépendance du Cap-Vert", cat: "souv", n: "fait",
+    txt: "Le 5 juillet, l'archipel devient une république souveraine, dans le sillage de la Révolution des Œillets. Le projet d'union avec la Guinée-Bissau est abandonné après 1980." },
+  { an: "2001", titre: "Loi Taubira", cat: "societes", n: "fait",
+    txt: "La France reconnaît la traite et l'esclavage comme crimes contre l'humanité." },
+  { an: "2009", titre: "Cidade Velha au patrimoine mondial", cat: "societes", n: "fait",
+    txt: "L'ancienne Ribeira Grande est inscrite par l'UNESCO comme première ville coloniale européenne des tropiques." },
+  { an: "2010", titre: "Dissolution des Antilles néerlandaises", cat: "souv", n: "fait",
+    txt: "La fédération disparaît : Curaçao et Sint Maarten deviennent des pays autonomes du Royaume, Bonaire, Saba et Saint-Eustache des communes néerlandaises." },
+  { an: "2019", titre: "La morna à l'UNESCO", cat: "societes", n: "fait",
+    txt: "Le chant emblématique du Cap-Vert rejoint le gwoka guadeloupéen (2014) et le reggae jamaïcain (2018) au patrimoine immatériel." }
+];
+
+/* ============================================================
+   4. TERRITOIRES (fiches de la carte)
+   ============================================================ */
+const TERRITOIRES = [
+  { id: "capvert", nom: "Cap-Vert",
+    resume: "Dix îles volcaniques à environ 570 km du Sénégal, sans population attestée avant 1460, peuplées et administrées par le seul Portugal jusqu'en 1975.",
+    blocs: [
+      { n: "fait", t: "Depuis Ribeira Grande (l'actuelle Cidade Velha, fondée vers 1462 sur l'île de Santiago), l'archipel sert de première escale atlantique : ravitaillement, fiscalité et redistribution des captifs entre la côte de Guinée et les Amériques, surtout aux XVe et XVIe siècles.",
+        src: [["universitaire","Toby Green, The Rise of the Trans-Atlantic Slave Trade, 2012"],["archive","Privilèges de 1466, chancellerie portugaise"]] },
+      { n: "fait", t: "La société qui s'y forme est créole et esclavagiste : colons portugais, captifs africains, affranchis et métis, avec le kriolu pour langue du quotidien.",
+        src: [["universitaire","António Carreira, Formação e Extinção de uma Sociedade Escravocrata, 1972"]] },
+      { n: "debat", t: "La part exacte de la population réduite en esclavage à Santiago au XVIe siècle est estimée majoritaire par plusieurs travaux, mais les registres lacunaires empêchent un chiffrage ferme.",
+        src: [["universitaire","História Geral de Cabo Verde, vol. 1-2"]] }
+    ],
+    sources: [["patrimoine","Dossier UNESCO Cidade Velha, 2009"],["universitaire","Thèse sur la diglossie capverdienne, HAL, 2021"]] },
+  { id: "guinee", nom: "Côte des rivières de Guinée",
+    resume: "De la Sénégambie à la Sierra Leone, l'arrière-pays continental du Cap-Vert : c'est là que s'achètent et se capturent la plupart des personnes déportées via l'archipel.",
+    blocs: [
+      { n: "fait", t: "Des intermédiaires euro-africains, les lançados, s'installent dans les estuaires et articulent les marchés locaux avec les circuits atlantiques, souvent en lien avec Santiago.",
+        src: [["universitaire","Toby Green, 2012"],["chronique","Relations de voyage, XVIe siècle"]] },
+      { n: "fait", t: "De l'ordre de 750 000 captifs auraient été embarqués depuis la Sénégambie sur la durée de la traite atlantique, selon les estimations de la base SlaveVoyages.",
+        src: [["stat","SlaveVoyages, estimations par région d'embarquement"]] }
+    ],
+    sources: [["universitaire","Boubacar Barry, La Sénégambie du XVe au XIXe siècle, 1988"]] },
+  { id: "grandes", nom: "Grandes Antilles hispaniques",
+    resume: "Cuba et Porto Rico, cœur du premier empire américain de l'Espagne, restées hispanophones malgré les assauts rivaux, jusqu'à la rupture de 1898.",
+    blocs: [
+      { n: "fait", t: "L'Espagne concentre d'abord son effort sur les Grandes Antilles, puis sur le continent : les Petites Antilles, délaissées, deviennent la porte d'entrée des rivaux européens.",
+        src: [["universitaire","Synthèses d'histoire coloniale des Caraïbes"]] },
+      { n: "fait", t: "Cuba connaît au XIXe siècle un second âge esclavagiste tardif, tourné vers le sucre, qui ne s'achève qu'avec l'abolition de 1886.",
+        src: [["universitaire","Travaux sur l'esclavage cubain tardif"],["loi","Décret d'abolition, 1886"]] }
+    ],
+    sources: [["stat","SlaveVoyages, débarquements Amériques espagnoles"]] },
+  { id: "hispaniola", nom: "Hispaniola : Saint-Domingue et Haïti",
+    resume: "Une île, deux histoires : la colonie française la plus riche du XVIIIe siècle à l'ouest, la première république née d'une révolution d'esclaves en 1804.",
+    blocs: [
+      { n: "fait", t: "À la veille de 1789, Saint-Domingue fournit une part majeure du sucre et du café consommés en Europe, au prix d'une mortalité servile très élevée.",
+        src: [["universitaire","C.L.R. James, Les Jacobins noirs, 1938"]] },
+      { n: "fait", t: "En 1825, la France impose à Haïti une indemnité de 150 millions de francs (ramenée à 90 millions) en échange de la reconnaissance : une dette dont le poids pèse sur tout le XIXe siècle haïtien.",
+        src: [["archive","Ordonnance de Charles X, 1825"],["presse","Enquête du New York Times sur la double dette, 2022"]] },
+      { n: "debat", t: "Le chiffrage du coût total de cette double dette et de son effet de long terme sur le développement haïtien fait l'objet d'estimations divergentes.",
+        src: [["universitaire","Travaux d'histoire économique récents"]] }
+    ],
+    sources: [["universitaire","Michel-Rolph Trouillot, Silencing the Past, 1995"]] },
+  { id: "petites", nom: "Petites Antilles françaises et britanniques",
+    resume: "L'arc des îles au vent, disputé entre la France et l'Angleterre : Martinique, Guadeloupe, Barbade, Dominique, Sainte-Lucie et leurs voisines.",
+    blocs: [
+      { n: "fait", t: "À partir des années 1620-1630, compagnies à charte françaises et anglaises colonisent l'arc antillais, puis la révolution sucrière y généralise la plantation esclavagiste.",
+        src: [["universitaire","Synthèses sur la révolution sucrière"]] },
+      { n: "debat", t: "Sainte-Lucie aurait changé de mains environ quatorze fois entre France et Angleterre : le décompte exact varie selon ce que l'on compte comme prise ou restitution.",
+        src: [["universitaire","Histoires locales de Sainte-Lucie"]] },
+      { n: "fait", t: "Martinique et Guadeloupe deviennent départements français en 1946, tandis que la plupart des îles britanniques accèdent à l'indépendance à partir de 1962.",
+        src: [["loi","Loi de départementalisation, 19 mars 1946"]] }
+    ],
+    sources: [["universitaire","Aménagement linguistique dans le monde, fiches Antilles"]] },
+  { id: "neerlandaises", nom: "Antilles néerlandaises",
+    resume: "Six îles en deux groupes : Aruba, Bonaire, Curaçao près du Venezuela ; Saba, Saint-Eustache et la partie néerlandaise de Saint-Martin dans l'arc antillais.",
+    blocs: [
+      { n: "fait", t: "Prises au XVIIe siècle pour le sel et les bases navales, Curaçao puis Saint-Eustache deviennent des entrepôts majeurs de la traite et du commerce interlope : des îles-escales, miroir caribéen du Cap-Vert.",
+        src: [["universitaire","Travaux sur la Compagnie des Indes occidentales"]] },
+      { n: "fait", t: "Depuis la dissolution de 2010, Curaçao et Sint Maarten sont des pays autonomes du Royaume des Pays-Bas, Bonaire, Saba et Saint-Eustache des communes à statut particulier ; Aruba est autonome depuis 1986.",
+        src: [["loi","Réforme statutaire du Royaume, 10 octobre 2010"]] },
+      { n: "fait", t: "Le néerlandais y est langue officielle, mais le papiamento, l'anglais et l'espagnol dominent la vie quotidienne selon les îles.",
+        src: [["universitaire","Aménagement linguistique dans le monde, Antilles néerlandaises"]] }
+    ],
+    sources: [["universitaire","Atlas Caraïbe, l'Europe dans la Caraïbe"]] }
+];
+
+/* ============================================================
+   5. CHAPITRES (salle Thèmes)
+   ============================================================ */
+const CHAPITRES = [
+  { id: "deux-archipels", titre: "Deux archipels face à l'océan",
+    accroche: "Des îles vides, des îles pleines : les conditions de départ ne sont pas les mêmes.",
+    intro: "Avant les voiles européennes, le Cap-Vert et les Caraïbes n'ont presque rien en commun. D'un côté, dix îles arides et désertes au large du Sénégal. De l'autre, un arc de plus de sept cents îles habitées depuis des millénaires. Cette différence initiale pèse sur tout ce qui suit.",
+    blocs: [
+      { n: "fait", t: "Aucune trace archéologique d'occupation humaine permanente n'a été trouvée au Cap-Vert avant l'arrivée portugaise des années 1456-1462 : l'archipel est peuplé à partir de zéro, sous contrôle exclusif de Lisbonne.",
+        src: [["universitaire","História Geral de Cabo Verde, vol. 1"],["chronique","Relation de Cadamosto, années 1450-1460"]] },
+      { n: "fait", t: "Les Antilles, elles, sont densément habitées en 1492 : Taïnos dans les Grandes Antilles, Kalinagos dans les Petites, héritiers de migrations venues du continent sud-américain.",
+        src: [["universitaire","Synthèses d'archéologie caribéenne"]] },
+      { n: "fait", t: "En quelques décennies, violences, travail forcé et épidémies provoquent un effondrement démographique massif des sociétés taïnos, l'un des chocs les plus brutaux de l'histoire moderne.",
+        src: [["universitaire","Travaux sur la catastrophe démographique américaine"],["temoignage","Brevísima relación de Las Casas, 1552, à lire comme plaidoyer"]] },
+      { n: "fait", t: "Le Cap-Vert appartient au monde sahélien : sécheresses récurrentes et famines meurtrières scandent son histoire jusqu'au XXe siècle, avec des dizaines de milliers de morts dans les années 1940.",
+        src: [["universitaire","Études sur les famines capverdiennes, 1580-1948"]] }
+    ],
+    debats: [
+      { n: "hyp", t: "Des passages ponctuels de navigateurs africains ou autres avant 1456 ont été proposés, mais aucune preuve matérielle ou textuelle solide ne les étaye à ce jour.",
+        src: [["universitaire","Discussions historiographiques sur le peuplement"]] },
+      { n: "debat", t: "La population précolombienne d'Hispaniola est estimée entre quelques centaines de milliers et plusieurs millions d'habitants : l'écart des méthodes rend tout chiffre unique trompeur.",
+        src: [["universitaire","Débat démographique, écoles haute et basse"]] }
+    ],
+    imgs: [
+      { cap: "Paysage volcanique aride de l'île de Santiago", sug: "chercher : Santiago Cape Verde landscape, domaine public ou licence CC" },
+      { cap: "Objet taïno (trigonolithe ou duho) conservé en musée", sug: "chercher : Taino artifact museum, collections en ligne libres de droits" }
+    ],
+    sources: [
+      ["universitaire","História Geral de Cabo Verde, dir. Albuquerque et Madeira Santos"],
+      ["universitaire","Irving Rouse, The Tainos, 1992"],
+      ["stat","Estimations démographiques comparées, littérature récente"]
+    ],
+    extra: null },
+
+  { id: "verrou-mosaique", titre: "Le verrou et la mosaïque",
+    accroche: "Une seule couronne au Cap-Vert, quatre empires ou plus aux Antilles.",
+    intro: "Pourquoi parle-t-on portugais et kriolu au Cap-Vert, mais espagnol, français, anglais, néerlandais et créoles aux Antilles ? La réponse tient d'abord au nombre d'acteurs : un archipel verrouillé très tôt par une seule puissance, contre un archipel morcelé que les empires se disputent île par île.",
+    blocs: [
+      { n: "fait", t: "Le traité de Tordesillas (1494) place le Cap-Vert dans la sphère portugaise ; l'archipel sert même de méridien de référence au partage. Il restera possession de Lisbonne, sans interruption de tutelle, jusqu'en 1975.",
+        src: [["loi","Traité de Tordesillas, 1494"],["universitaire","Fiches d'aménagement linguistique, Cap-Vert"]] },
+      { n: "fait", t: "Le Cap-Vert est attaqué (Drake en 1585, Cassard en 1712) mais jamais conquis durablement : les rivaux pillent l'escale, ils ne s'y installent pas. Aucune autre langue coloniale ne s'y superpose.",
+        src: [["archive","Relations des raids de 1585 et 1712"]] },
+      { n: "fait", t: "Aux Antilles, l'Espagne tient d'abord l'essentiel, puis Anglais, Français et Néerlandais s'implantent au XVIIe siècle dans les espaces délaissés : chaque empire impose sa langue d'administration dans ses îles.",
+        src: [["universitaire","Synthèses d'histoire atlantique"]] },
+      { n: "fait", t: "Les îles antillaises changent souvent de mains au gré des guerres européennes, et chaque traité de paix redistribue des territoires : la carte linguistique actuelle photographie ces rapports de force successifs.",
+        src: [["loi","Traités de Ryswick 1697, Utrecht 1713, Paris 1763 et 1814"]] }
+    ],
+    debats: [
+      { n: "debat", t: "Le désintérêt relatif des rivaux pour le Cap-Vert s'explique-t-il par le verrou militaire portugais, par la pauvreté agricole des îles ou par leur position déjà intégrée aux circuits ibériques ? Les historiens pondèrent différemment ces facteurs.",
+        src: [["universitaire","Géopolitiques culturelles des îles atlantiques, Lusotopie, 1994"]] }
+    ],
+    imgs: [
+      { cap: "Planisphère ancien montrant la ligne de Tordesillas", sug: "chercher : Cantino planisphere 1502, reproduction en domaine public" },
+      { cap: "Fort colonial des Petites Antilles (Brimstone Hill ou Fort Delgrès)", sug: "chercher : Brimstone Hill fortress, photos sous licence libre" }
+    ],
+    sources: [
+      ["universitaire","Aménagement linguistique dans le monde, fiches Cap-Vert et Antilles"],
+      ["universitaire","J.H. Parry, The Spanish Seaborne Empire"],
+      ["loi","Corpus des traités européens, XVIIe-XIXe siècles"]
+    ],
+    extra: "tabComp" },
+
+  { id: "escale-negriere", titre: "L'escale négrière",
+    accroche: "Le Cap-Vert, plaque tournante de la traite ; Curaçao et Saint-Eustache, ses miroirs caribéens.",
+    intro: "Une escale n'est pas un décor : c'est un rouage. Au XVe et au XVIe siècle, Santiago est l'un des premiers entrepôts de la traite atlantique. Plus tard, des îles caribéennes joueront un rôle comparable de redistribution. Ce chapitre suit l'argent, les taxes et les corps.",
+    blocs: [
+      { n: "fait", t: "Dès 1466, les habitants de Santiago reçoivent le privilège de commercer sur la côte de Guinée. Les captifs y sont débarqués, baptisés de force, taxés, parfois formés au portugais (dits ladinos), puis réexpédiés vers la péninsule Ibérique et les Amériques.",
+        src: [["archive","Carta de privilégios, 1466"],["universitaire","Toby Green, 2012"]] },
+      { n: "fait", t: "L'archipel vit aussi de ses propres productions d'échange : les panos, tissus de coton tissés sur place par des personnes mises en esclavage, servent de quasi-monnaie sur la côte africaine.",
+        src: [["universitaire","António Carreira, Panaria cabo-verdiano-guineense"]] },
+      { n: "fait", t: "À partir de 1518, puis massivement après les années 1560, des routes directes relient l'Afrique aux Amériques sans passer par Santiago : l'escale perd peu à peu son monopole et décline économiquement.",
+        src: [["universitaire","História Geral de Cabo Verde, vol. 2"],["stat","SlaveVoyages, itinéraires documentés"]] },
+      { n: "fait", t: "Dans la Caraïbe, Curaçao (temps de l'asiento) puis Saint-Eustache au XVIIIe siècle fonctionnent comme entrepôts : on y débarque, revend et redistribue captifs et marchandises vers les colonies voisines, toutes couronnes confondues.",
+        src: [["universitaire","Études sur la WIC et le commerce interlope"]] },
+      { n: "fait", t: "À l'échelle de la traite atlantique entière (1501-1866), les estimations convergent vers environ 12,5 millions de personnes embarquées et 10,7 millions débarquées vivantes : des ordres de grandeur, pas des comptages.",
+        src: [["stat","SlaveVoyages, tableau des estimations"]] }
+    ],
+    debats: [
+      { n: "debat", t: "La part exacte des captifs ayant transité physiquement par le Cap-Vert, plutôt que d'y être seulement enregistrés fiscalement, reste difficile à établir : les registres douaniers ne disent pas tout des trajets réels.",
+        src: [["universitaire","Discussions autour des sources fiscales de Santiago"]] },
+      { n: "debat", t: "Le poids économique réel des entrepôts neutres comme Saint-Eustache dans la traite du XVIIIe siècle est réévalué à la hausse par certains travaux récents, à la baisse par d'autres.",
+        src: [["universitaire","Historiographie du commerce interlope caribéen"]] }
+    ],
+    imgs: [
+      { cap: "Ruines de la cathédrale de Cidade Velha (Ribeira Grande)", sug: "chercher : Cidade Velha cathedral ruins, photos UNESCO ou Wikimedia Commons" },
+      { cap: "Vue du port et des entrepôts de Saint-Eustache au XVIIIe siècle", sug: "chercher : St Eustatius Golden Rock 18th century engraving, domaine public" }
+    ],
+    sources: [
+      ["stat","SlaveVoyages.org, base des expéditions négrières"],
+      ["universitaire","Toby Green, The Rise of the Trans-Atlantic Slave Trade in Western Africa, 2012"],
+      ["universitaire","António Carreira, Cabo Verde : Formação e Extinção de uma Sociedade Escravocrata, 1972"]
+    ],
+    extra: "chart" },
+
+  { id: "tri-traversee", titre: "Le tri et la traversée",
+    accroche: "Examiner, marquer, embarquer : puis six à dix semaines d'océan dont les archives disent le prix.",
+    intro: "Avant l'océan, il y a l'inspection ; pendant l'océan, l'entassement. Ce chapitre reconstitue ces deux moments à partir de sources presque toutes écrites par les acteurs de la traite : registres, journaux de bord, contrats d'assurance. Les voix des captifs y sont rares, et ce silence fait lui-même partie de l'histoire.",
+    blocs: [
+      { n: "fait", t: "Le tri commence dans les comptoirs africains et se répète à chaque vente : examen du corps par les chirurgiens de traite (dents, yeux, articulations, signes de maladie), classement par sexe et par âge, mise à l'écart des personnes jugées invendables. L'unité comptable dite pièce d'Inde (un homme adulte valide, les autres captifs comptés en fractions) réduit des personnes à un étalon commercial.",
+        src: [["archive","Instructions et registres des compagnies de traite"],["universitaire","Travaux sur les pratiques marchandes de la traite atlantique"]] },
+      { n: "fait", t: "À l'escale capverdienne s'ajoutent des opérations propres : baptême collectif imposé, perception des droits royaux (les captifs sont taxés comme des marchandises), marquage au fer attestant le paiement, apprentissage sommaire du portugais et du catéchisme. Les captifs dits ladinos, passés par cette formation, sont revendus plus cher que les boçais récemment déportés.",
+        src: [["archive","Registres fiscaux de Ribeira Grande, XVIe siècle"],["universitaire","Toby Green, 2012 ; António Carreira, 1972"]] },
+      { n: "fait", t: "À bord, l'entrepont réservé aux captifs dépasse rarement 1,5 mètre de hauteur : hommes enchaînés deux à deux, sorties sur le pont rationnées, eau et vivres comptés (fèves, riz, farines), hygiène impossible dès les premières semaines. Les navires portugais de la route du Brésil furent surnommés tumbeiros, littéralement des tombeaux.",
+        src: [["universitaire","Marcus Rediker, The Slave Ship, 2007"],["temoignage","Récit d'Olaudah Equiano, 1789, témoignage et plaidoyer abolitionniste"]] },
+      { n: "fait", t: "La mortalité de la traversée est de l'ordre de 15 % aux XVIe et XVIIe siècles, puis autour de 10 % au XVIIIe : dysenterie, variole et scorbut dominent, et la durée du voyage reste le premier facteur de risque. Ces moyennes recouvrent des traversées à 5 % comme des hécatombes emportant le tiers de l'effectif. L'affaire du Zong (1781), où plus de cent trente captifs furent jetés vivants à la mer et où le procès de 1783 ne porta que sur le remboursement d'assurance, dit crûment leur statut juridique de cargaison.",
+        src: [["stat","SlaveVoyages, mortalité par période et par route"],["universitaire","Herbert Klein, The Middle Passage, 1978"],["archive","Dossier judiciaire Gregson contre Gilbert, Londres, 1783"]] },
+      { n: "fait", t: "Les captifs résistent : refus de nourriture (les équipages embarquent des instruments de gavage), suicides par la mer, révoltes attestées sur environ une expédition sur dix, surtout à proximité des côtes africaines. Filets tendus le long des bordages, barricades, armes tournées vers le pont : l'architecture même des navires enregistre cette peur.",
+        src: [["stat","SlaveVoyages, base des révoltes à bord"],["universitaire","David Richardson, travaux sur les révoltes de la traite"]] }
+    ],
+    debats: [
+      { n: "debat", t: "Entassement maximal ou chargement dit lâche : les armateurs du XVIIIe siècle en débattaient déjà en termes de rentabilité, et les historiens discutent encore du lien exact entre densité d'entassement et mortalité, que les données quantitatives ne tranchent pas simplement.",
+        src: [["universitaire","Historiographie de l'économie de la traite"]] },
+      { n: "hyp", t: "La mortalité subie avant l'embarquement (capture, marches forcées, détention dans les barracoons) est très mal documentée : plusieurs travaux la supposent égale ou supérieure à celle de la traversée, sans qu'un chiffrage solide soit possible en l'état des sources.",
+        src: [["universitaire","Estimations discutées de la mortalité avant embarquement"]] }
+    ],
+    imgs: [
+      { cap: "Plan du navire négrier Brooks (1788), diffusé par les abolitionnistes britanniques", sug: "chercher : Brooks slave ship plan 1788, domaine public" },
+      { cap: "Fers et entraves de traite conservés en musée", sug: "chercher : slave trade shackles museum, collections libres de droits" }
+    ],
+    sources: [
+      ["universitaire","Marcus Rediker, The Slave Ship : A Human History, 2007"],
+      ["stat","SlaveVoyages.org, tables de mortalité et de révoltes"],
+      ["temoignage","Olaudah Equiano, The Interesting Narrative, 1789"]
+    ],
+    extra: null },
+
+  { id: "economies", titre: "Sucre, sel et coton",
+    accroche: "Économies de plantation contre économies d'escale.",
+    intro: "Les Antilles s'enrichissent en produisant ; le Cap-Vert survit en faisant passer. Deux modèles économiques insulaires, tous deux fondés sur le travail forcé, mais aux logiques et aux fragilités différentes.",
+    blocs: [
+      { n: "fait", t: "La révolution sucrière, partie de la Barbade vers 1640-1660, généralise la grande plantation : monoculture d'exportation, capitaux européens, main-d'œuvre déportée d'Afrique. Le sucre devient le premier produit du commerce atlantique.",
+        src: [["universitaire","Sidney Mintz, Sucre blanc, misère noire, 1985"]] },
+      { n: "fait", t: "Le pacte colonial (l'Exclusif en France, les Navigation Acts en Angleterre) réserve le commerce des îles à la métropole : les Antilles produisent, l'Europe transforme et revend.",
+        src: [["loi","Lettres patentes et actes de navigation, XVIIe siècle"]] },
+      { n: "fait", t: "Le Cap-Vert, trop aride pour la grande plantation, exporte du sel (Sal, Maio), de l'urzela (lichen tinctorial), des panos et des services : ravitaillement des navires, fiscalité de passage, relais de courrier puis de charbon au XIXe siècle (Mindelo).",
+        src: [["universitaire","História Geral de Cabo Verde"],["archive","Registres portuaires de Mindelo, XIXe siècle"]] },
+      { n: "fait", t: "Quand la traite se détourne de l'escale, l'archipel s'appauvrit durablement : les crises de subsistance des XVIIIe-XXe siècles poussent à l'émigration, matrice de la grande diaspora capverdienne.",
+        src: [["universitaire","Études sur les migrations capverdiennes"]] }
+    ],
+    debats: [
+      { n: "debat", t: "La thèse d'Eric Williams (1944) liant profits de l'esclavage et décollage industriel britannique, puis abolition et déclin des plantations, structure encore le débat : contestée point par point, elle n'a jamais été simplement enterrée.",
+        src: [["universitaire","Eric Williams, Capitalism and Slavery, 1944"],["universitaire","Seymour Drescher, Econocide, 1977"]] }
+    ],
+    imgs: [
+      { cap: "Salines de l'île de Sal ou de Maio", sug: "chercher : Pedra de Lume salt crater Sal, photos sous licence libre" },
+      { cap: "Moulin à sucre antillais (gravure ou vestige)", sug: "chercher : sugar mill West Indies engraving, domaine public" }
+    ],
+    sources: [
+      ["universitaire","Sidney Mintz, Sweetness and Power, 1985"],
+      ["universitaire","Eric Williams, Capitalism and Slavery, 1944"],
+      ["universitaire","Travaux sur l'économie d'escale de Mindelo"]
+    ],
+    extra: null },
+
+  { id: "langues-creoles", titre: "Des langues nées des traversées",
+    accroche: "Kriolu, créoles antillais, papiamento : inventer des langues dans la violence.",
+    intro: "Partout où l'Atlantique a brassé de force des populations, des langues nouvelles sont nées. Elles ne sont ni du portugais abîmé ni du français simplifié : ce sont des systèmes complets, forgés en une ou deux générations, et aujourd'hui des emblèmes identitaires.",
+    blocs: [
+      { n: "fait", t: "Le kriolu capverdien, à base lexicale portugaise et à grammaire largement restructurée, est attesté très tôt et compte parmi les plus anciens créoles atlantiques encore parlés. Il coexiste avec le portugais officiel dans une diglossie durable.",
+        src: [["universitaire","Nicolas Quint, Grammaire de la langue capverdienne, 2000"],["universitaire","Thèse HAL sur capverdien et portugais, 2021"]] },
+      { n: "fait", t: "Aux Antilles françaises, les créoles guadeloupéen, martiniquais et haïtien émergent dans les sociétés de plantation du XVIIe-XVIIIe siècle ; le créole haïtien est co-officiel depuis 1987.",
+        src: [["universitaire","Études créoles, corpus antillais"],["loi","Constitution haïtienne, 1987"]] },
+      { n: "fait", t: "Chaque empire impose sa langue à l'école et dans l'administration, mais les populations mises en esclavage et leurs descendants créent, transmettent et défendent les créoles : la carte des langues officielles ne dit pas la carte des langues parlées.",
+        src: [["universitaire","Aménagement linguistique dans le monde"]] }
+    ],
+    debats: [
+      { n: "debat", t: "L'origine du papiamento (Aruba, Bonaire, Curaçao) fait débat : une hypothèse solidement argumentée y voit le descendant d'un créole afro-portugais de Haute-Guinée, apparenté au kriolu, transporté par la traite ; d'autres privilégient une genèse hispano-caribéenne locale.",
+        src: [["universitaire","Bart Jacobs, Origins of a Creole, 2012"],["universitaire","Littérature créolistique concurrente"]] },
+      { n: "debat", t: "Dire du kriolu qu'il est le plus ancien créole encore parlé est une formule courante mais disputée : la datation des premières attestations et la définition même de créole varient selon les écoles.",
+        src: [["universitaire","Débats de créolistique historique"]] }
+    ],
+    imgs: [
+      { cap: "Page d'un dictionnaire ou d'une grammaire du kriolu", sug: "chercher : Cape Verdean creole dictionary page, reproductions libres" },
+      { cap: "Panneau ou affiche bilingue créole-français aux Antilles", sug: "chercher : Creole French bilingual sign Guadeloupe, licence CC" }
+    ],
+    sources: [
+      ["universitaire","Bart Jacobs, Origins of a Creole : The History of Papiamentu, 2012"],
+      ["universitaire","Nicolas Quint, travaux sur le capverdien"],
+      ["universitaire","Édouard Glissant, Le Discours antillais, 1981, comme jalon du débat"]
+    ],
+    extra: null },
+
+  { id: "croyances-musiques", titre: "Croyances, musiques, métissages",
+    accroche: "Du batuque à la morna, du vodou au gwoka : ce que les traversées ont fait aux cultures.",
+    intro: "Les empires ont exporté le catholicisme et leurs codes ; les sociétés créoles en ont fait autre chose. Rites, musiques et fêtes racontent une créolisation qui n'est ni pure survivance africaine ni simple copie européenne.",
+    blocs: [
+      { n: "fait", t: "Le catholicisme, imposé des deux côtés, se recompose partout : vodou en Haïti, santería à Cuba, cultes et confréries afro-catholiques ailleurs. Au Cap-Vert, batuque, funaná et tabanka, longtemps réprimés par l'Église et l'administration, portent l'héritage africain.",
+        src: [["universitaire","Anthropologie des religions afro-américaines"],["temoignage","Traditions orales de Santiago"]] },
+      { n: "fait", t: "Trois expressions musicales de cet Atlantique créole sont inscrites au patrimoine immatériel de l'UNESCO : le gwoka guadeloupéen (2014), le reggae jamaïcain (2018) et la morna capverdienne (2019).",
+        src: [["patrimoine","Listes du patrimoine culturel immatériel, UNESCO"]] },
+      { n: "fait", t: "La morna, popularisée mondialement par Cesária Évora, chante la sodade : le manque lié au départ, cœur d'une culture façonnée par l'émigration.",
+        src: [["patrimoine","Dossier UNESCO morna, 2019"]] }
+    ],
+    debats: [
+      { n: "debat", t: "La part respective des héritages africains, européens et des créations proprement insulaires dans ces cultures est un débat classique (survivances contre créolisation) : les réponses varient selon les objets et les méthodes.",
+        src: [["universitaire","Herskovits, Mintz et Price, jalons du débat"]] },
+      { n: "hyp", t: "Des filiations précises ont été proposées entre la morna et des genres luso-brésiliens (modinha, lundum) : suggestives, elles restent difficiles à démontrer faute de sources anciennes.",
+        src: [["universitaire","Musicologie de la morna"]] }
+    ],
+    imgs: [
+      { cap: "Groupe de batuque à Santiago (tambours et danse)", sug: "chercher : batuku Santiago Cape Verde, photos sous licence libre" },
+      { cap: "Tambour ka du gwoka guadeloupéen", sug: "chercher : gwoka ka drum Guadeloupe, licence CC" }
+    ],
+    sources: [
+      ["patrimoine","UNESCO, patrimoine culturel immatériel"],
+      ["universitaire","Sidney Mintz et Richard Price, The Birth of African-American Culture"],
+      ["temoignage","Répertoires de morna et de gwoka, collectages"]
+    ],
+    extra: null },
+
+  { id: "abolitions", titre: "Sorties d'esclavage décalées",
+    accroche: "De 1791 à 1886 : presque un siècle entre la première brèche et la dernière abolition antillaise.",
+    intro: "Il n'y a pas eu une abolition, mais des sorties d'esclavage : arrachées par les armes en Haïti, légiférées ailleurs, souvent graduelles, presque toujours assorties d'indemnités aux propriétaires et de nouvelles contraintes pour les affranchis.",
+    blocs: [
+      { n: "fait", t: "La Révolution haïtienne (1791-1804) impose la première abolition durable et la première indépendance née d'une révolte servile : un séisme dont l'écho traverse tout l'espace atlantique.",
+        src: [["universitaire","C.L.R. James, Les Jacobins noirs, 1938"]] },
+      { n: "fait", t: "Les abolitions s'échelonnent ensuite sur un demi-siècle : Grande-Bretagne 1833-1838, France 1848, Pays-Bas 1863, Portugal 1869-1878, Espagne 1873 (Porto Rico) et 1886 (Cuba). Presque partout, les propriétaires sont indemnisés, jamais les personnes affranchies.",
+        src: [["loi","Corpus des lois et décrets d'abolition"]] },
+      { n: "fait", t: "Au Cap-Vert, le décret de 1869 crée le statut transitoire de liberto : la liberté effective n'arrive qu'à la fin des années 1870, et des formes de travail contraint persistent dans l'empire portugais bien après.",
+        src: [["loi","Décrets portugais de 1869 et 1875"],["universitaire","António Carreira, 1972"]] },
+      { n: "fait", t: "Après les abolitions, les plantations antillaises recrutent plusieurs centaines de milliers de travailleurs engagés, surtout venus d'Inde : une migration sous contrat dont les conditions, très dures, prolongent la contrainte sous d'autres formes.",
+        src: [["stat","Estimations de l'engagisme, Caraïbe britannique et française"],["universitaire","Travaux sur l'engagisme indien"]] }
+    ],
+    debats: [
+      { n: "debat", t: "Pourquoi abolit-on ? Pression morale et religieuse, calcul économique, peur des révoltes, jeux diplomatiques : la hiérarchie des causes, relancée par la thèse de Williams, reste un des grands débats de l'historiographie.",
+        src: [["universitaire","Williams 1944, Drescher 1977 et suites"]] }
+    ],
+    imgs: [
+      { cap: "Décret d'abolition de 1848 (fac-similé)", sug: "chercher : décret abolition esclavage 1848 Archives nationales, domaine public" },
+      { cap: "Portrait de Toussaint Louverture (gravure d'époque)", sug: "chercher : Toussaint Louverture engraving, domaine public" }
+    ],
+    sources: [
+      ["loi","Textes d'abolition, corpus comparé"],
+      ["universitaire","Seymour Drescher, Abolition : A History of Slavery and Antislavery"],
+      ["universitaire","Myriam Cottias, travaux sur les post-abolitions"]
+    ],
+    extra: "tabAbol" },
+
+  { id: "souverainetes", titre: "Statuts et souverainetés",
+    accroche: "Indépendances, départements, pays autonomes : l'après-empire n'a pas une seule forme.",
+    intro: "Haïti en 1804, la Jamaïque en 1962, le Cap-Vert en 1975 : trois indépendances à plus d'un siècle et demi d'écart. Et autour d'elles, des îles qui ont choisi ou reçu d'autres statuts. La sortie d'empire est un éventail, pas une ligne droite.",
+    blocs: [
+      { n: "fait", t: "En 1946, Martinique, Guadeloupe et Guyane deviennent départements français : une intégration votée, portée notamment par Aimé Césaire, qui fait le pari de l'égalité par le droit commun.",
+        src: [["loi","Loi du 19 mars 1946"]] },
+      { n: "fait", t: "Dans la Caraïbe britannique, l'échec de la Fédération des Indes occidentales (1958-1962) ouvre la voie aux indépendances : Jamaïque et Trinité-et-Tobago en 1962, Barbade en 1966 (république en 2021), puis la plupart des autres îles.",
+        src: [["universitaire","Histoires de la décolonisation caribéenne"]] },
+      { n: "fait", t: "Le Cap-Vert accède à l'indépendance le 5 juillet 1975, au terme d'une lutte menée par le PAIGC d'Amílcar Cabral, conduite militairement en Guinée-Bissau et politiquement dans l'archipel ; le projet d'union des deux pays est abandonné après le coup d'État bissau-guinéen de 1980.",
+        src: [["universitaire","Biographies d'Amílcar Cabral"],["archive","Accords d'indépendance, 1974-1975"]] },
+      { n: "fait", t: "Côté néerlandais, la fédération des Antilles est dissoute le 10 octobre 2010 : Curaçao et Sint Maarten deviennent des pays autonomes du Royaume, Bonaire, Saba et Saint-Eustache des communes néerlandaises à statut particulier.",
+        src: [["loi","Réforme du Statut du Royaume, 2010"]] }
+    ],
+    debats: [
+      { n: "debat", t: "Départementalisation, autonomie ou indépendance : ces choix sont diversement lus comme émancipation par le droit, dépendance reconduite ou souveraineté sous contrainte. Les référendums antillais des années 2000-2010 montrent des électorats eux-mêmes partagés.",
+        src: [["universitaire","Science politique des outre-mers"],["presse","Couvertures des référendums de 2003 et 2010"]] }
+    ],
+    imgs: [
+      { cap: "Cérémonie d'indépendance du Cap-Vert, juillet 1975", sug: "chercher : Cape Verde independence 1975 photo, fonds d'archives publics" },
+      { cap: "Portrait d'Amílcar Cabral", sug: "chercher : Amilcar Cabral portrait, domaine public ou licence libre" }
+    ],
+    sources: [
+      ["universitaire","Fondation Amílcar Cabral, publications"],
+      ["universitaire","Justin Daniel, travaux sur les statuts antillais"],
+      ["loi","Textes statutaires comparés, 1946-2010"]
+    ],
+    extra: null },
+
+  { id: "memoires", titre: "Mémoires, silences, patrimoines",
+    accroche: "Ce qui est commémoré, ce qui est tu, et qui décide.",
+    intro: "Suivant Michel-Rolph Trouillot, les silences de l'histoire se fabriquent à chaque étape : dans les sources, dans les archives, dans les récits, dans les commémorations. Ce dernier chapitre regarde comment Caraïbes et Cap-Vert se souviennent, et ce que leurs mémoires laissent dans l'ombre.",
+    blocs: [
+      { n: "fait", t: "Trouillot a montré, à partir de la Révolution haïtienne, comment un événement peut être rendu impensable puis marginalisé par l'historiographie occidentale : son analyse sert ici de méthode, pas de conclusion.",
+        src: [["universitaire","Michel-Rolph Trouillot, Silencing the Past, 1995"]] },
+      { n: "fait", t: "Des lieux et des lois structurent désormais la mémoire : loi Taubira (2001) en France, Mémorial ACTe ouvert en 2015 en Guadeloupe, inscription de Cidade Velha à l'UNESCO (2009), journées nationales de commémoration.",
+        src: [["loi","Loi du 21 mai 2001"],["patrimoine","Mémorial ACTe ; dossier UNESCO Cidade Velha"]] },
+      { n: "fait", t: "Le Cap-Vert se pense largement à travers sa diaspora : les communautés émigrées, notamment aux États-Unis, en Europe et en Afrique de l'Ouest, jouent un rôle central dans l'économie et l'identité nationales.",
+        src: [["universitaire","Études des migrations capverdiennes"],["stat","Envois de fonds, données macroéconomiques"]] },
+      { n: "fait", t: "La mémoire capverdienne de l'esclavage a longtemps été discrète au profit du récit du métissage ; des travaux et des initiatives patrimoniales récents, autour de Cidade Velha notamment, la remettent au premier plan.",
+        src: [["universitaire","Historiographie capverdienne récente"],["patrimoine","Programmes autour de Cidade Velha"]] }
+    ],
+    debats: [
+      { n: "debat", t: "La question des réparations liées à l'esclavage (excuses, restitutions, compensations) est ouverte dans tout l'espace atlantique : la CARICOM porte un plan en dix points, les États européens répondent en ordre dispersé.",
+        src: [["presse","Débats publics sur les réparations, années 2010-2020"],["universitaire","Littérature juridique et historique sur les réparations"]] },
+      { n: "debat", t: "L'affirmation courante selon laquelle la diaspora capverdienne dépasserait la population résidente (environ un demi-million d'habitants) dépend fortement des définitions et des méthodes de comptage.",
+        src: [["stat","Recensements et estimations consulaires"]] }
+    ],
+    imgs: [
+      { cap: "Le Mémorial ACTe à Pointe-à-Pitre", sug: "chercher : Mémorial ACTe Pointe-à-Pitre, photos sous licence libre" },
+      { cap: "Pilori (pelourinho) de Cidade Velha", sug: "chercher : pelourinho Cidade Velha Cape Verde, licence CC" }
+    ],
+    sources: [
+      ["universitaire","Michel-Rolph Trouillot, Silencing the Past, 1995"],
+      ["patrimoine","UNESCO, Cidade Velha ; Mémorial ACTe"],
+      ["presse","Dossiers de presse sur les commémorations et les réparations"]
+    ],
+    extra: null }
+];
+
+/* ============================================================
+   6. ROUTE DE L'ESCALE (récit-parcours)
+   ============================================================ */
+const ROUTE_ETAPES = [
+  { titre: "L'armement du navire", lieu: "Lisbonne, Séville, Nantes, Liverpool",
+    txt: "Tout commence dans un port européen : capitaux, assurances, cargaison de troc (textiles, fer, alcools, armes), licences royales puis contrats d'asiento. Le voyage est une entreprise financière avant d'être une traversée.",
+    claims: [
+      { n: "fait", t: "La traite est un commerce organisé, adossé à des contrats, des taxes et des assurances : les archives portuaires et notariales en gardent la trace comptable.",
+        src: [["archive","Registres d'armement, fonds portuaires européens"]] }
+    ] },
+  { titre: "La côte des rivières de Guinée", lieu: "Sénégambie, Guinée, Sierra Leone",
+    txt: "Sur la côte, les capitaines traitent avec des pouvoirs africains et des intermédiaires euro-africains, les lançados. Les personnes capturées ou achetées viennent souvent de loin dans l'intérieur, au terme de trajets déjà meurtriers.",
+    claims: [
+      { n: "fait", t: "Les circuits de capture et de vente reposent sur des acteurs africains et euro-africains insérés dans les rapports de force locaux : la traite atlantique se greffe sur ces réseaux et les transforme.",
+        src: [["universitaire","Boubacar Barry, 1988"],["universitaire","Toby Green, 2012"]] },
+      { n: "debat", t: "La part de la traite atlantique dans la déstabilisation des sociétés ouest-africaines, par rapport aux dynamiques internes, est diversement évaluée par les historiens.",
+        src: [["universitaire","Débats d'histoire africaine"]] }
+    ] },
+  { titre: "L'escale de Ribeira Grande", lieu: "Santiago, Cap-Vert",
+    txt: "À quelques jours de mer, Santiago offre eau, vivres et administration. On y paie les droits, on y baptise de force, on y revend. Certains captifs restent sur place, dans les champs et les ateliers de tissage ; la plupart repartent vers l'ouest.",
+    claims: [
+      { n: "fait", t: "Au XVIe siècle, l'escale capverdienne remplit trois fonctions : fiscale (perception des droits), logistique (ravitaillement) et commerciale (marché de réexportation, y compris de captifs dits ladinos, vendus plus cher).",
+        src: [["archive","Registres fiscaux de Santiago"],["universitaire","História Geral de Cabo Verde, vol. 2"]] },
+      { n: "debat", t: "Le passage par l'escale a-t-il été l'expérience majoritaire des déportés de Haute-Guinée, ou une étape parmi d'autres largement contournée ? Les itinéraires reconstitués ne couvrent qu'une partie des voyages.",
+        src: [["stat","SlaveVoyages, couverture documentaire inégale"]] }
+    ] },
+  { titre: "La grande traversée", lieu: "Océan Atlantique",
+    txt: "Six à dix semaines d'entrepont : promiscuité, maladies, révoltes réprimées. La traversée, que l'historiographie anglophone nomme Middle Passage, est le cœur documenté et pourtant le plus silencieux du voyage : presque aucune voix de captif ne nous parvient directement.",
+    claims: [
+      { n: "fait", t: "La mortalité à bord, très variable selon les époques et les routes, est de l'ordre de 10 à 15 % en moyenne au XVIIIe siècle, plus élevée aux siècles antérieurs : des centaines de milliers de morts en mer au total.",
+        src: [["stat","SlaveVoyages, taux de mortalité par période"]] },
+      { n: "fait", t: "Les récits de première main émanent presque tous d'équipages, de médecins ou d'abolitionnistes ; les témoignages de déportés, comme celui d'Olaudah Equiano, sont rares et précieux, et leur lecture critique fait partie du travail.",
+        src: [["temoignage","Olaudah Equiano, Interesting Narrative, 1789"]] }
+    ] },
+  { titre: "L'arrivée et la vente", lieu: "Bridgetown, Cap-Français, Curaçao, La Havane",
+    txt: "Au débarquement : quarantaine, marquage, vente au marché ou par lots. Puis la période dite d'acclimatation, aux taux de mortalité effrayants. Des îles-entrepôts comme Curaçao ou Saint-Eustache redistribuent une partie des captifs vers d'autres colonies.",
+    claims: [
+      { n: "fait", t: "Les premiers mois aux Amériques sont parmi les plus meurtriers du parcours : maladies, sous-alimentation et brutalité du dressage au travail forcé se cumulent.",
+        src: [["universitaire","Démographie des sociétés de plantation"]] }
+    ] },
+  { titre: "Les retours et les contournements", lieu: "Vers l'Europe, et au-delà du triangle",
+    txt: "Les navires repartent chargés de sucre, de rhum, de coton ou d'indigo. Mais le triangle n'est qu'un schéma : des routes directes relient l'Angola au Brésil sans toucher l'Europe, et bien des voyages sont bilatéraux. L'escale, elle aussi, peut être court-circuitée.",
+    claims: [
+      { n: "fait", t: "Le commerce dit triangulaire coexiste avec des circuits bilatéraux massifs, notamment entre le Brésil et l'Afrique centrale : la géographie réelle de la traite est un réseau, pas un triangle.",
+        src: [["stat","SlaveVoyages, cartographie des routes"],["universitaire","Historiographie de l'Atlantique sud"]] }
+    ] }
+];
+
+/* ============================================================
+   7. GLOSSAIRE, FAQ, IDÉES REÇUES
+   ============================================================ */
+const GLOSSAIRE = [
+  { mot: "Asiento", def: "Contrat par lequel la couronne espagnole concédait à un marchand ou à une compagnie le monopole de la fourniture de captifs africains à ses colonies d'Amérique." },
+  { mot: "Batuque (batuku)", def: "Musique et danse de l'île de Santiago, portée par des percussions et des chœurs de femmes, longtemps réprimée par les autorités coloniales et religieuses." },
+  { mot: "Créolisation", def: "Processus par lequel des populations mises en contact forcé produisent des langues, des cultures et des identités nouvelles, irréductibles à leurs composantes d'origine." },
+  { mot: "Diglossie", def: "Coexistence hiérarchisée de deux langues dans une même société : au Cap-Vert, portugais pour l'officiel et l'écrit, kriolu pour le quotidien." },
+  { mot: "Engagisme", def: "Système de migration de travail sous contrat qui suit les abolitions : plusieurs centaines de milliers d'engagés, surtout indiens, remplacent la main-d'œuvre servile dans les plantations antillaises." },
+  { mot: "Entrepôt", def: "Place de commerce où les marchandises (et, dans la traite, les personnes) sont débarquées, stockées et revendues vers d'autres destinations : Santiago, Curaçao, Saint-Eustache." },
+  { mot: "Escale", def: "Halte technique d'un navire pour l'eau, les vivres, les réparations ou les formalités. Devenue société, l'escale est le fil rouge de cette exposition." },
+  { mot: "Exclusif colonial", def: "Régime réservant le commerce d'une colonie à sa métropole : produire pour l'Europe, acheter à l'Europe, transporter sous pavillon national." },
+  { mot: "Kriolu", def: "Langue créole du Cap-Vert, à base lexicale portugaise, langue maternelle de la quasi-totalité des Capverdiens, déclinée en variantes insulaires." },
+  { mot: "Ladino", def: "Dans les sources ibériques, captif christianisé et parlant portugais ou espagnol, souvent passé par une escale comme Santiago, et vendu plus cher que le captif dit boçal." },
+  { mot: "Lançados", def: "Intermédiaires d'origine portugaise ou capverdienne installés sur la côte de Guinée, hors du contrôle direct de la couronne, pivots du commerce entre l'intérieur africain et l'Atlantique." },
+  { mot: "Marronnage", def: "Fuite hors de la plantation et constitution de communautés libres (marrons) ; forme majeure de résistance à l'esclavage, des Antilles aux Guyanes." },
+  { mot: "Morna", def: "Genre musical et poétique capverdien, chant de la sodade, inscrit au patrimoine immatériel de l'UNESCO en 2019." },
+  { mot: "Panos", def: "Bandes de coton tissées au Cap-Vert, notamment par des personnes mises en esclavage, utilisées comme monnaie d'échange sur la côte africaine." },
+  { mot: "Papiamento", def: "Langue créole d'Aruba, Bonaire et Curaçao, à base ibérique ; son origine (afro-portugaise de Haute-Guinée ou hispano-caribéenne) fait débat." },
+  { mot: "Plantation (habitation)", def: "Unité de production coloniale associant terres, ateliers et main-d'œuvre mise en esclavage, tournée vers l'exportation (sucre, café, coton, indigo)." },
+  { mot: "Sodade", def: "Mot kriolu apparenté au portugais saudade : manque mêlé de tendresse pour ce qui est loin, sentiment central d'une culture d'émigration." },
+  { mot: "Tabanka", def: "Confrérie et fête populaire de Santiago mêlant héritages africains et catholiques, historiquement tenue en marge par les autorités coloniales." }
+];
+
+const FAQ = [
+  { q: "Pourquoi comparer les Caraïbes et le Cap-Vert ?",
+    a: "Parce que les deux espaces sortent de la même matrice atlantique : colonisation insulaire, traite, esclavage, créolisation. Et parce qu'ils en divergent sur un point décisif : une seule puissance coloniale d'un côté, plusieurs de l'autre. La comparaison fait ressortir ce que chaque trajectoire a de singulier." },
+  { q: "Le Cap-Vert fait-il partie des Caraïbes ?",
+    a: "Non. Le Cap-Vert est un archipel africain, au large du Sénégal. Le rapprochement est historique et structurel (sociétés créoles nées de la traite), pas géographique." },
+  { q: "Combien de personnes ont été déportées par la traite atlantique ?",
+    a: "Les estimations de référence (base SlaveVoyages) convergent vers environ 12,5 millions de personnes embarquées et 10,7 millions débarquées vivantes entre 1501 et 1866. Ce sont des ordres de grandeur construits à partir d'archives lacunaires, pas des comptages exacts." },
+  { q: "Pourquoi tant de langues aux Antilles et une seule langue officielle au Cap-Vert ?",
+    a: "Chaque empire a imposé sa langue dans ses colonies. Aux Antilles, quatre empires au moins se sont partagé les îles ; au Cap-Vert, le Portugal est resté seul. Voir les chapitres Le verrou et la mosaïque et Des langues nées des traversées." },
+  { q: "Que veut dire escale dans cette exposition ?",
+    a: "Au sens propre, une halte de navire. Au sens de l'exposition, un type de société : des îles qui vivent du passage (ravitaillement, taxes, entrepôt, redistribution) plutôt que de la seule production. Santiago hier, Curaçao ou Saint-Eustache ensuite, Mindelo au temps du charbon." },
+  { q: "Peut-on visiter des lieux de mémoire liés à cette histoire ?",
+    a: "Oui : Cidade Velha au Cap-Vert (UNESCO, 2009), le Mémorial ACTe en Guadeloupe, les forts et musées des Antilles, les sites de la côte ouest-africaine. L'exposition en mentionne plusieurs, chapitre Mémoires, silences, patrimoines." },
+  { q: "D'où viennent les chiffres cités ici ?",
+    a: "Principalement de bases de données savantes (SlaveVoyages), de recensements et de la littérature universitaire. Chaque affirmation chiffrée est présentée comme un ordre de grandeur et renvoie à la nature de ses sources." }
+];
+
+const IDEES = [
+  { i: "Avant les Portugais, le Cap-Vert était déjà habité.", v: "faux", n: "fait",
+    r: "Aucune trace archéologique d'occupation permanente antérieure à 1460 n'a été mise au jour. Les hypothèses de passages ponctuels existent, mais rien ne les démontre à ce jour." },
+  { i: "Colomb a accosté sur des îles vides.", v: "faux", n: "fait",
+    r: "Les Antilles étaient densément peuplées : Taïnos dans les Grandes Antilles, Kalinagos dans les Petites. C'est l'inverse exact de la situation capverdienne." },
+  { i: "Les Taïnos ont totalement disparu.", v: "nuance", n: "debat",
+    r: "L'effondrement démographique du XVIe siècle est massif et établi. Mais des héritages génétiques, lexicaux et culturels taïnos sont attestés dans les populations actuelles : le mot extinction est discuté." },
+  { i: "Le créole est du portugais ou du français déformé.", v: "mythe", n: "fait",
+    r: "Les créoles sont des langues à part entière, avec leur grammaire propre, décrites et enseignées comme telles. Le lexique vient largement des langues coloniales, le système est autre chose." },
+  { i: "L'esclavage a été aboli partout en 1848.", v: "faux", n: "fait",
+    r: "1848 ne vaut que pour les colonies françaises. La séquence va de 1791-1804 (Haïti, par la révolution) à 1886 (Cuba), en passant par 1833-1838 (empire britannique), 1863 (Pays-Bas) et 1869-1878 (empire portugais)." },
+  { i: "Le Cap-Vert n'a été qu'un point de passage, étranger à la traite.", v: "nuance", n: "fait",
+    r: "L'archipel a été un rouage actif : privilèges de commerce dès 1466, fiscalité sur les captifs, marchés de réexportation, et une société localement esclavagiste. Victime des logiques impériales, il en fut aussi un instrument." },
+  { i: "Les Antilles néerlandaises sont un État indépendant.", v: "faux", n: "fait",
+    r: "La fédération a été dissoute en 2010. Curaçao et Sint Maarten sont des pays autonomes au sein du Royaume des Pays-Bas, Bonaire, Saba et Saint-Eustache des communes néerlandaises à statut particulier." },
+  { i: "Le commerce atlantique formait un triangle parfait.", v: "nuance", n: "debat",
+    r: "Le triangle Europe-Afrique-Amériques est un schéma pédagogique utile, mais les routes réelles incluent des circuits bilatéraux massifs (Brésil-Angola notamment) et des entrepôts qui redistribuent dans tous les sens." }
+];
+
+/* ============================================================
+   8. TABLEAUX ET GRAPHIQUE
+   ============================================================ */
+const TAB_COMP = [
+  ["", "Cap-Vert", "Caraïbes"],
+  ["Peuplement avant la colonisation", "Aucun attesté", "Taïnos, Kalinagos et autres peuples"],
+  ["Puissances coloniales", "Portugal seul (1462-1975)", "Espagne, France, Angleterre, Provinces-Unies, Danemark"],
+  ["Rôle dans la traite", "Escale et entrepôt vers les Amériques", "Destination majeure, avec entrepôts régionaux (Curaçao, Saint-Eustache)"],
+  ["Langues héritées", "Portugais officiel, kriolu quotidien", "Espagnol, français, anglais, néerlandais, et créoles"],
+  ["Sortie d'esclavage", "Graduelle, 1836-1878", "Échelonnée, 1791-1804 (Haïti) à 1886 (Cuba)"],
+  ["Statuts actuels", "République indépendante (1975)", "Mosaïque : États souverains, départements français, pays autonomes néerlandais, territoires britanniques et américains"]
+];
+
+const TAB_ABOL = [
+  ["Empire ou État", "Traite interdite", "Esclavage aboli", "Remarques"],
+  ["Haïti (révolution)", "", "1793 puis 1804", "Abolition arrachée par les armes ; indemnité imposée par la France en 1825"],
+  ["Grande-Bretagne", "1807", "1833-1838", "Apprentissage forcé jusqu'en 1838 ; indemnités aux propriétaires"],
+  ["France", "1815-1831 (application tardive)", "1794, rétablie 1802, définitive 1848", "Décret Schœlcher du 27 avril 1848 ; indemnités aux propriétaires"],
+  ["Pays-Bas", "1814", "1863", "Dix ans de tutelle d'État au Suriname, jusqu'en 1873"],
+  ["Portugal", "1836", "1869-1878", "Statut transitoire des libertos ; travail contraint persistant dans l'empire"],
+  ["Espagne", "1817 (traité peu appliqué)", "1873 (Porto Rico), 1886 (Cuba)", "Système intermédiaire du patronato à Cuba, 1880-1886"],
+  ["Danemark", "1803", "1848", "Abolition précipitée par la révolte de Sainte-Croix"]
+];
+
+const CHART_DEBARQ = {
+  labels: ["Brésil", "Antilles britanniques", "Amériques espagnoles", "Antilles françaises", "Antilles néerlandaises", "Amérique du Nord"],
+  data: [4.9, 2.3, 1.3, 1.1, 0.45, 0.4]
+};
+
+/* ============================================================
+   9. BIBLIOGRAPHIE ET ANCRES
+   ============================================================ */
+const BIBLIO = [
+  ["universitaire", "Michel-Rolph Trouillot, Silencing the Past : Power and the Production of History, 1995.", "La méthode de l'exposition : comment les silences se fabriquent à chaque étape de l'écriture de l'histoire."],
+  ["universitaire", "Toby Green, The Rise of the Trans-Atlantic Slave Trade in Western Africa, 1300-1589, 2012.", "Le Cap-Vert et la Haute-Guinée au cœur de la première traite atlantique."],
+  ["universitaire", "António Carreira, Cabo Verde : Formação e Extinção de uma Sociedade Escravocrata, 1972.", "Le classique capverdien sur la société esclavagiste de l'archipel."],
+  ["universitaire", "Luís de Albuquerque et Maria Emília Madeira Santos (dir.), História Geral de Cabo Verde, 3 volumes.", "La grande synthèse académique sur l'archipel, des origines au XVIIIe siècle."],
+  ["universitaire", "C.L.R. James, Les Jacobins noirs, 1938.", "La Révolution haïtienne comme événement mondial ; un jalon engagé et fondateur de l'historiographie."],
+  ["universitaire", "Eric Williams, Capitalism and Slavery, 1944.", "La thèse qui a lancé le débat sur les liens entre esclavage, profits et abolition."],
+  ["universitaire", "Sidney Mintz, Sucre blanc, misère noire (Sweetness and Power), 1985.", "Le sucre comme fait social total : production servile, consommation européenne."],
+  ["universitaire", "Bart Jacobs, Origins of a Creole : The History of Papiamentu and Its African Ties, 2012.", "L'hypothèse d'un pont linguistique entre la Haute-Guinée, le Cap-Vert et les îles ABC."],
+  ["universitaire", "Édouard Glissant, Le Discours antillais, 1981.", "La créolisation pensée depuis les Antilles ; un jalon intellectuel majeur, cité ici comme objet du débat."],
+  ["stat", "SlaveVoyages.org, base des expéditions de la traite transatlantique.", "La source des ordres de grandeur chiffrés de l'exposition ; consulter les notices méthodologiques."],
+  ["patrimoine", "UNESCO, dossiers Cidade Velha (2009), gwoka (2014), reggae (2018), morna (2019).", "Les inscriptions patrimoniales citées dans les chapitres."],
+  ["temoignage", "Olaudah Equiano, The Interesting Narrative, 1789.", "Un des rares récits de première main d'un déporté ; à lire avec les débats critiques qui l'entourent."]
+];
+
+const ANCHOR_MAP = {
+  "trouillot": "ressources/methode",
+  "charte-tampons": "introduction",
+  "verdicts": "ressources/idees"
+};
+
+/* ============================================================
+   10. COMPOSANTS DE RENDU (fonctions pures)
+   ============================================================ */
+function stamp(n) {
+  const v = NIVEAUX[n] || NIVEAUX.hyp;
+  return `<span class="stamp ${n}" title="${v.title}" aria-label="${v.title}">${v.sym} ${v.label}</span>`;
+}
+
+function bs(type, txt) {
+  const t = TYPES_SOURCES[type] || { label: type };
+  return `<span class="badge"><b>${t.label}</b>${txt ? " · " + txt : ""}</span>`;
+}
+
+function claim(c) {
+  const srcs = (c.src && c.src.length)
+    ? `<div class="srcs">${c.src.map(s => bs(s[0], s[1])).join("")}</div>` : "";
+  return `<div class="claim ${c.n}">${stamp(c.n)}<p>${c.t}</p>${srcs}</div>`;
+}
+
+function bt(t) { return `<h2 class="bt">${t}</h2>`; }
+
+function ph(img) {
+  return `<figure class="ph">
+    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+      <circle cx="8.2" cy="9" r="1.6"></circle>
+      <path d="M3 16l5-5 4 4 3-3 6 6"></path>
+    </svg>
+    <figcaption>
+      <div class="cap">${img.cap}</div>
+      <div class="sug">Emplacement d'illustration réservé. Piste libre de droits : ${img.sug}.</div>
+    </figcaption>
+  </figure>`;
+}
+
+function srcList(arr) {
+  return `<ul class="srclist">${(arr || []).map(s => `<li>${bs(s[0])} ${s[1]}</li>`).join("")}</ul>`;
+}
+
+function crumbs(html) {
+  return `<nav class="crumbs" aria-label="Fil d'Ariane">${html}</nav>`;
+}
+
+function legendStrip() {
+  return `<div class="legend" role="note">
+    <span>${stamp("fait")} convergence des sources</span>
+    <span>${stamp("debat")} interprétations divergentes</span>
+    <span>${stamp("hyp")} piste non démontrée</span>
+  </div>`;
+}
+
+function pnNav(i) {
+  const n = CHAPITRES.length;
+  const prev = CHAPITRES[(i - 1 + n) % n];
+  const next = CHAPITRES[(i + 1) % n];
+  return `<nav class="pn-nav" aria-label="Navigation entre chapitres">
+    <a class="prev" href="#/themes/${prev.id}"><span class="lbl">Précédent</span>${prev.titre}</a>
+    <a class="mid" href="#/themes">Tous les chapitres</a>
+    <a class="next" href="#/themes/${next.id}"><span class="lbl">Suivant</span>${next.titre}</a>
+  </nav>`;
+}
+
+function tbl(data, note) {
+  const head = data[0], rows = data.slice(1);
+  return `<div class="tblwrap"><table class="tbl">
+    <thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+  </table></div>
+  <p class="small tblnote">${bs("universitaire")} ${note}</p>`;
+}
+
+function tableComp() {
+  return tbl(TAB_COMP, "Tableau de synthèse : chaque case condense des situations plus nuancées, détaillées dans les chapitres correspondants.");
+}
+
+function tableAbol() {
+  return tbl(TAB_ABOL, "Dates légales : l'application réelle fut souvent plus tardive et plus inégale que les textes. Voir le corps du chapitre.");
+}
+
+function chartBlock() {
+  return `<div class="chartbox" id="chartDebarqBox"><canvas id="chartDebarq" aria-label="Captifs débarqués par grande région, ordres de grandeur en millions" role="img"></canvas></div>
+  <p class="small tblnote">${bs("stat", "SlaveVoyages, estimations")} Débarquements estimés sur l'ensemble de la traite atlantique (1501-1866), en millions de personnes. Ordres de grandeur arrondis : la précision affichée par un graphique ne doit pas faire oublier l'incertitude des sources.</p>`;
+}
+
+function initChartDebarq() {
+  const box = document.getElementById("chartDebarqBox");
+  if (!box) return;
+  if (typeof Chart === "undefined") {
+    box.innerHTML = '<p class="small" style="padding:.9rem">Graphique momentanément indisponible (bibliothèque non chargée). Les ordres de grandeur figurent dans le texte du chapitre et dans le tableau des abolitions.</p>';
+    return;
+  }
+  try {
+    const cv = document.getElementById("chartDebarq");
+    new Chart(cv.getContext("2d"), {
+      type: "bar",
+      data: {
+        labels: CHART_DEBARQ.labels,
+        datasets: [{
+          label: "Millions de personnes débarquées (ordre de grandeur)",
+          data: CHART_DEBARQ.data,
+          backgroundColor: "rgba(255,179,71,.55)",
+          borderColor: "#ffb347",
+          borderWidth: 1
+        }]
+      },
+      options: {
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: "#a7a9c4", font: { size: 11 } } } },
+        scales: {
+          x: { ticks: { color: "#a7a9c4", font: { size: 10 } }, grid: { color: "rgba(36,38,59,.6)" } },
+          y: { ticks: { color: "#a7a9c4" }, grid: { color: "rgba(36,38,59,.6)" } }
+        }
+      }
+    });
+  } catch (e) {
+    box.innerHTML = '<p class="small" style="padding:.9rem">Le graphique n\'a pas pu être tracé. Les ordres de grandeur sont donnés dans le texte du chapitre.</p>';
+  }
+}
+
+/* ============================================================
+   11. CARTES SVG
+   ============================================================ */
+function svgCarte(sel) {
+  const z = id => "zone" + (sel === id ? " sel" : "");
+  return `<svg viewBox="0 0 900 470" role="group" aria-label="Carte stylisée de l'Atlantique : Caraïbes, Cap-Vert et côte africaine">
+    <rect x="0" y="0" width="900" height="470" fill="none"></rect>
+    <path d="M0 30 L150 20 Q210 60 190 120 Q160 160 90 175 L0 185 Z" fill="#7b7d9c" opacity=".1"></path>
+    <path d="M215 330 Q290 320 320 380 Q330 440 290 470 L150 470 Q140 390 215 330 Z" fill="#7b7d9c" opacity=".1"></path>
+    <path d="M690 0 L900 0 L900 470 L770 470 Q720 380 745 300 Q700 250 715 180 Q690 90 690 0 Z" fill="#7b7d9c" opacity=".12"></path>
+    <text x="60" y="80" fill="#7b7d9c" opacity=".7" font-size="12">Amérique du Nord</text>
+    <text x="205" y="415" fill="#7b7d9c" opacity=".7" font-size="12">Amérique du Sud</text>
+    <text x="800" y="120" fill="#7b7d9c" opacity=".7" font-size="12">Afrique</text>
+    <text x="430" y="120" fill="#7b7d9c" opacity=".55" font-size="12" font-style="italic">Océan Atlantique</text>
+
+    <a href="#/carte/grandes" class="${z("grandes")}" aria-label="Grandes Antilles hispaniques">
+      <path class="dot" d="M118 208 Q150 196 188 206 Q196 214 186 220 Q150 226 122 218 Z" fill="#e0b45c" stroke="#24263b"></path>
+      <circle class="dot" cx="268" cy="228" r="7" fill="#e0b45c" stroke="#24263b"></circle>
+      <text x="108" y="192" fill="#a7a9c4" font-size="11">Cuba · Porto Rico</text>
+    </a>
+    <a href="#/carte/hispaniola" class="${z("hispaniola")}" aria-label="Hispaniola : Saint-Domingue et Haïti">
+      <path class="dot" d="M212 224 Q232 214 250 224 Q246 238 226 238 Q212 234 212 224 Z" fill="#8fc79a" stroke="#24263b"></path>
+      <text x="196" y="258" fill="#a7a9c4" font-size="11">Hispaniola</text>
+    </a>
+    <a href="#/carte/petites" class="${z("petites")}" aria-label="Petites Antilles françaises et britanniques">
+      <g class="dot" fill="#b39ddb" stroke="#24263b">
+        <circle cx="292" cy="242" r="4.5"></circle><circle cx="299" cy="258" r="4.5"></circle>
+        <circle cx="304" cy="274" r="4.5"></circle><circle cx="306" cy="290" r="4.5"></circle>
+        <circle cx="305" cy="306" r="4.5"></circle><circle cx="301" cy="322" r="4.5"></circle>
+      </g>
+      <text x="316" y="282" fill="#a7a9c4" font-size="11">Petites Antilles</text>
+    </a>
+    <a href="#/carte/neerlandaises" class="${z("neerlandaises")}" aria-label="Antilles néerlandaises">
+      <g class="dot" fill="#6db3f2" stroke="#24263b">
+        <circle cx="232" cy="330" r="4.5"></circle><circle cx="246" cy="334" r="4.5"></circle>
+        <circle cx="260" cy="337" r="4.5"></circle>
+      </g>
+      <text x="188" y="356" fill="#a7a9c4" font-size="11">Aruba · Bonaire · Curaçao</text>
+    </a>
+    <a href="#/carte/capvert" class="${z("capvert")}" aria-label="Cap-Vert">
+      <g class="dot" fill="#ffb347" stroke="#24263b">
+        <circle cx="562" cy="212" r="5"></circle><circle cx="580" cy="206" r="5"></circle>
+        <circle cx="598" cy="210" r="5"></circle><circle cx="556" cy="236" r="5"></circle>
+        <circle cx="574" cy="244" r="5"></circle><circle cx="594" cy="240" r="5"></circle>
+      </g>
+      <text x="544" y="272" fill="#ffb347" font-size="12" font-weight="700">Cap-Vert</text>
+    </a>
+    <a href="#/carte/guinee" class="${z("guinee")}" aria-label="Côte des rivières de Guinée">
+      <path class="dot" d="M716 186 Q702 240 748 296 Q756 308 744 312 Q690 252 704 182 Z" fill="#8fc79a" stroke="#24263b"></path>
+      <text x="640" y="330" fill="#a7a9c4" font-size="11">Rivières de Guinée</text>
+    </a>
+  </svg>`;
+}
+
+function svgRoute() {
+  return `<svg viewBox="0 0 900 430" role="img" aria-label="Schéma des routes atlantiques passant par l'escale capverdienne">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 Z" fill="#ffb347"></path>
+      </marker>
+      <marker id="arrf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 Z" fill="#7b7d9c"></path>
+      </marker>
+    </defs>
+    <path d="M690 0 L900 0 L900 430 L780 430 Q730 340 750 260 Q706 200 718 130 Q696 60 690 0 Z" fill="#7b7d9c" opacity=".12"></path>
+    <path d="M205 300 Q280 292 305 350 Q315 405 280 430 L150 430 Q140 360 205 300 Z" fill="#7b7d9c" opacity=".1"></path>
+    <path d="M0 30 L140 22 Q195 60 178 115 Q150 150 85 162 L0 170 Z" fill="#7b7d9c" opacity=".1"></path>
+
+    <path d="M770 78 Q740 160 706 218" fill="none" stroke="#ffb347" stroke-width="2.4" marker-end="url(#arr)"></path>
+    <path d="M700 236 Q650 240 606 226" fill="none" stroke="#ffb347" stroke-width="2.4" marker-end="url(#arr)"></path>
+    <path d="M552 224 Q400 210 250 228" fill="none" stroke="#ffb347" stroke-width="2.4" marker-end="url(#arr)"></path>
+    <path d="M235 214 Q470 60 756 70" fill="none" stroke="#ffb347" stroke-width="2" stroke-dasharray="1 0" marker-end="url(#arr)"></path>
+    <path d="M712 250 Q480 330 300 300" fill="none" stroke="#7b7d9c" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrf)"></path>
+    <text x="430" y="345" fill="#7b7d9c" font-size="11" font-style="italic">routes directes, sans escale (majoritaires après 1560)</text>
+    <text x="380" y="150" fill="#a7a9c4" font-size="11" font-style="italic">retours : sucre, rhum, coton</text>
+
+    <g font-size="12" fill="#f5f5f7">
+      <circle cx="772" cy="70" r="6" fill="#ffb347"></circle><text x="742" y="54">1 · Ports d'Europe</text>
+      <circle cx="704" cy="228" r="6" fill="#ffb347"></circle><text x="722" y="232">2 · Rivières de Guinée</text>
+      <circle cx="580" cy="224" r="6" fill="#ffb347"></circle><text x="536" y="206">3 · Escale du Cap-Vert</text>
+      <text x="370" y="200" fill="#a7a9c4">4 · La grande traversée</text>
+      <circle cx="240" cy="228" r="6" fill="#ffb347"></circle><text x="150" y="212">5 · Antilles</text>
+      <text x="150" y="252" fill="#a7a9c4" font-size="11">6 · retours et contournements</text>
+    </g>
+  </svg>`;
+}
+
+/* ============================================================
+   12. VUES
+   ============================================================ */
+function vueAccueil() {
+  return `
+  <header class="hero">
+    <p class="kicker">Exposition numérique · Histoire, sources, débats</p>
+    <h1 class="display">Caraïbes et Cap-Vert<span class="l2">escales entre l'Afrique et l'Amérique</span></h1>
+    <p class="sub">Deux archipels nés du même océan et de la même violence : la traite atlantique. L'un verrouillé par un seul empire, l'autre morcelé entre plusieurs. Cette exposition compare leurs trajectoires, tampon par tampon : ce que les sources établissent, ce qui fait débat, ce qui reste hypothèse.</p>
+    ${legendStrip()}
+    <div class="btnrow">
+      <a class="btn solid" href="#/ouverture">Commencer la visite</a>
+      <a class="btn" href="#/chronologie">La chronologie</a>
+      <a class="btn" href="#/themes">Les neuf chapitres</a>
+    </div>
+  </header>
+  <section class="section">
+    ${bt("Les salles de l'exposition")}
+    <div class="grid3">
+      ${SALLES.map((s, i) => `<a class="card" href="${s.r}" style="text-decoration:none;color:inherit">
+        <div class="num">Salle ${ROM[i]}</div>
+        <h3>${s.t}</h3>
+        <p class="small">${s.d}</p>
+      </a>`).join("")}
+    </div>
+  </section>`;
+}
+
+function vueOuverture() {
+  return `
+  ${crumbs(`<a href="#/">Accueil</a> · Salle I · L'escale`)}
+  <p class="kicker">Salle I · Ouverture</p>
+  <h1 class="page-title">Ribeira Grande, 1462 : une escale devient un monde</h1>
+  <div class="prose">
+    <p class="lead">Une vallée encaissée sur la côte sud de Santiago, un mouillage abrité, une rivière. C'est peu, mais c'est exactement ce qu'il faut à un navire du XVe siècle : de l'eau, des vivres, un abri. En 1462, des colons portugais s'y installent. Personne ne les a précédés sur ces îles. En une génération, la halte technique devient ville, marché, diocèse, et l'un des premiers rouages de la traite atlantique.</p>
+    <p>Tout ce que cette exposition raconte tient déjà dans ce lieu : la position (entre l'Afrique toute proche et les Amériques à venir), la fonction (faire passer, taxer, ravitailler) et la société qui en naît (coloniale, esclavagiste, créole). Les Antilles connaîtront leurs propres escales : Curaçao, Saint-Eustache. Comparer ces mondes, c'est comprendre ce que l'océan a fait aux îles, et ce que les îles ont fait de l'océan.</p>
+  </div>
+  ${bt("Trois repères pour entrer")}
+  ${claim({ n: "fait", t: "Ribeira Grande, aujourd'hui Cidade Velha, est considérée comme la première ville coloniale européenne fondée sous les tropiques ; elle est inscrite au patrimoine mondial de l'UNESCO depuis 2009.", src: [["patrimoine","Dossier d'inscription UNESCO, 2009"]] })}
+  ${claim({ n: "fait", t: "L'archipel était sans population attestée à l'arrivée des Portugais : la société capverdienne se construit entièrement dans le cadre colonial, par le peuplement forcé et libre venu d'Afrique et d'Europe.", src: [["universitaire","História Geral de Cabo Verde, vol. 1"]] })}
+  ${claim({ n: "debat", t: "Faire de l'escale la clé de lecture des deux archipels est un choix d'exposition : éclairant pour comparer, il ne résume pas à lui seul des histoires plus larges (plantations, révolutions, migrations).", src: [["universitaire","Choix de commissariat assumé, discuté en Introduction"]] })}
+  ${ph({ cap: "Vue de la vallée et des ruines de Cidade Velha, Santiago", sug: "chercher : Cidade Velha valley Santiago Cape Verde, photos Wikimedia Commons" })}
+  <div class="btnrow">
+    <a class="btn solid" href="#/introduction">Passer à l'Introduction</a>
+    <a class="btn" href="#/route">Suivre la route de l'escale</a>
+  </div>`;
+}
+
+function vueIntroduction() {
+  return `
+  ${crumbs(`<a href="#/">Accueil</a> · Salle II · Introduction`)}
+  <p class="kicker">Salle II · Introduction</p>
+  <h1 class="page-title">La question, la méthode, la charte</h1>
+  <div class="prose">
+    <p class="lead">La question de l'exposition tient en une phrase : pourquoi deux espaces façonnés par la même histoire atlantique (colonisation insulaire, traite, esclavage, créolisation) ont-ils produit des mondes si différents, un archipel lusophone unifié d'un côté, une mosaïque d'îles hispanophones, francophones, anglophones et néerlandophones de l'autre ?</p>
+    <p>La devise de la maison : comprendre plutôt que convaincre. Nous ne plaidons ni pour ni contre personne. Nous distinguons ce que les sources permettent d'affirmer, ce que les spécialistes discutent, et ce qui relève de l'hypothèse. Les travaux engagés (James, Williams, Glissant) sont cités comme jalons et objets du débat, pas comme arbitres.</p>
+    <p>Avec l'historien haïtien Michel-Rolph Trouillot, nous gardons en tête que les silences se produisent à chaque étape de la fabrique de l'histoire : au moment des faits (qui laisse une trace ?), aux archives (qu'est-ce qui est conservé ?), au récit (qu'est-ce qui est raconté ?) et à la commémoration (qu'est-ce qui est jugé mémorable ?). Le détail de cette méthode vous attend dans <a href="#trouillot">la salle des ressources</a>.</p>
+  </div>
+  <div class="card" id="charte-tampons">
+    ${bt("La charte des tampons")}
+    <p class="small">Chaque affirmation de l'exposition porte l'un de ces trois tampons. Ils qualifient l'état des connaissances, pas l'importance du sujet.</p>
+    ${legendStrip()}
+    ${claim({ n: "fait", t: "Exemple de fait établi : le Cap-Vert est resté sous tutelle portugaise, sans partage, de son peuplement en 1462 à son indépendance en 1975.", src: [["universitaire","Consensus documentaire"]] })}
+    ${claim({ n: "debat", t: "Exemple de question débattue : le poids relatif des causes économiques et morales dans les abolitions du XIXe siècle.", src: [["universitaire","Williams 1944 et la littérature critique"]] })}
+    ${claim({ n: "hyp", t: "Exemple d'hypothèse : des visites de navigateurs antérieures à 1456 au Cap-Vert, plausibles mais non démontrées.", src: [["universitaire","Discussions historiographiques"]] })}
+  </div>
+  ${bt("Ce que cette exposition n'est pas")}
+  <div class="prose">
+    <p>Ce n'est ni un mémorial, ni un réquisitoire, ni un travail de recherche original : c'est une médiation documentaire. Les chiffres y sont des ordres de grandeur ; chaque affirmation renvoie à la nature de ses sources ; les illustrations sont des emplacements réservés avec pistes de recherche libres de droits. Pour toute réutilisation, retournez aux sources indiquées.</p>
+  </div>
+  <div class="btnrow">
+    <a class="btn solid" href="#/chronologie">Entrer dans la chronologie</a>
+    <a class="btn" href="#/ressources/methode">Comment travaillent les historiens ?</a>
+  </div>`;
+}
+
+function vueChronologie(cat) {
+  const items = CHRONO.filter(j => !cat || j.cat === cat);
+  const chips = `<div class="filters" role="group" aria-label="Filtrer la frise">
+    <a class="chip${!cat ? " on" : ""}" href="#/chronologie">Tout</a>
+    ${Object.keys(CHRONO_CATS).map(k => `<a class="chip${cat === k ? " on" : ""}" href="#/chronologie/${k}">${CHRONO_CATS[k]}</a>`).join("")}
+  </div>`;
+  return `
+  ${crumbs(`<a href="#/">Accueil</a> · Salle III · Chronologie`)}
+  <p class="kicker">Salle III · Chronologie</p>
+  <h1 class="page-title">Quatre siècles et demi, jalon par jalon</h1>
+  <p class="sub">De la reconnaissance du Cap-Vert à la dissolution des Antilles néerlandaises. Filtrez par fil, et lisez chaque jalon avec son tampon : la frise elle-même est un récit, donc un choix.</p>
+  ${chips}
+  <ul class="timeline">
+    ${items.map(j => `<li class="${j.n}">
+      <div class="meta"><span class="an">${j.an}</span><span class="tt">${j.titre}</span></div>
+      <p>${j.txt}</p>
+      <div class="meta">${stamp(j.n)} <span class="badge">${CHRONO_CATS[j.cat]}</span></div>
+    </li>`).join("")}
+  </ul>
+  <p class="small">${items.length} jalon(s) affiché(s). Une frise n'est jamais neutre : d'autres choix de jalons raconteraient d'autres histoires.</p>`;
+}
+
+function vueCarte(sel) {
+  const t = TERRITOIRES.find(x => x.id === sel);
+  const fiche = t ? `
+    <div class="card" id="fiche">
+      <p class="kicker">Fiche de territoire</p>
+      <h2 style="margin:.3rem 0 .5rem">${t.nom}</h2>
+      <p class="small">${t.resume}</p>
+      ${t.blocs.map(claim).join("")}
+      ${bt("Pour aller plus loin")}
+      ${srcList(t.sources)}
+    </div>`
+    : `<div class="card" id="fiche"><p class="small" style="margin:0">Cliquez sur une zone de la carte, ou choisissez un territoire ci-dessous, pour ouvrir sa fiche documentée.</p></div>`;
+  return `
+  ${crumbs(`<a href="#/">Accueil</a> · Salle IV · La carte${t ? " · " + t.nom : ""}`)}
+  <p class="kicker">Salle IV · La carte</p>
+  <h1 class="page-title">Deux archipels, une côte, un océan</h1>
+  <p class="sub">Carte stylisée, non à l'échelle. Chaque zone ouvre une fiche : résumé, affirmations tamponnées, sources.</p>
+  <div class="mapwrap">${svgCarte(sel)}</div>
+  <div class="zonebtns">
+    ${TERRITOIRES.map(x => `<a class="chip${sel === x.id ? " on" : ""}" href="#/carte/${x.id}">${x.nom}</a>`).join("")}
+  </div>
+  ${fiche}`;
+}
+
+function vueRoute() {
+  return `
+  ${crumbs(`<a href="#/">Accueil</a> · Salle V · La route de l'escale`)}
+  <p class="kicker">Salle V · Récit-parcours</p>
+  <h1 class="page-title">La route de l'escale</h1>
+  <p class="sub">Suivre pas à pas un voyage négrier des XVIe-XVIIIe siècles, en s'arrêtant là où s'arrêtaient les navires. Chaque étape distingue ce que les sources montrent et ce qu'elles taisent, tampon par tampon.</p>
+  <div class="mapwrap">${svgRoute()}</div>
+  <p class="small">Schéma stylisé. Les flèches pleines suivent le parcours raconté ci-dessous ; la flèche pointillée rappelle les routes directes qui contournent l'escale.</p>
+  ${ROUTE_ETAPES.map((e, i) => `<div class="card route-step">
+    <div class="head"><span class="nnum">${i + 1}</span><h3>${e.titre}</h3><span class="lieu">${e.lieu}</span></div>
+    <p class="small" style="margin:.5rem 0 0">${e.txt}</p>
+    ${e.claims.map(claim).join("")}
+  </div>`).join("")}
+  <div class="btnrow">
+    <a class="btn solid" href="#/themes/tri-traversee">Approfondir : le tri et la traversée</a>
+    <a class="btn" href="#/themes/escale-negriere">L'escale négrière</a>
+    <a class="btn" href="#/themes">Tous les chapitres</a>
+  </div>`;
+}
+
+function vueThemes() {
+  return `
+  ${crumbs(`<a href="#/">Accueil</a> · Salle VI · Thèmes`)}
+  <p class="kicker">Salle VI · Thèmes</p>
+  <h1 class="page-title">Neuf chapitres transversaux</h1>
+  <p class="sub">Chaque chapitre suit le même gabarit : ce que montrent les sources, ce qui fait débat, des pistes d'illustration, puis de quoi aller plus loin.</p>
+  <div class="grid3">
+    ${CHAPITRES.map((c, i) => `<a class="card" href="#/themes/${c.id}" style="text-decoration:none;color:inherit">
+      <div class="num">Chapitre ${ROM[i]}</div>
+      <h3>${c.titre}</h3>
+      <p class="small">${c.accroche}</p>
+    </a>`).join("")}
+  </div>`;
+}
+
+function vueTheme(id) {
+  const i = CHAPITRES.findIndex(c => c.id === id);
+  if (i < 0) return vue404();
+  const c = CHAPITRES[i];
+  let extra = "";
+  if (c.extra === "chart") extra = chartBlock();
+  else if (c.extra === "tabComp") extra = tableComp();
+  else if (c.extra === "tabAbol") extra = tableAbol();
+  return `
+  ${crumbs(`<a href="#/">Accueil</a> · <a href="#/themes">Thèmes</a> · ${c.titre}`)}
+  <p class="kicker">Chapitre ${ROM[i]}</p>
+  <h1 class="page-title">${c.titre}</h1>
+  <p class="sub">${c.accroche}</p>
+  <div class="prose"><p class="lead">${c.intro}</p></div>
+  ${bt("Ce que montrent les sources")}
+  ${c.blocs.map(claim).join("")}
+  ${extra}
+  ${c.debats && c.debats.length ? bt("Ce qui fait débat") + c.debats.map(claim).join("") : ""}
+  ${(c.imgs || []).map(ph).join("")}
+  ${bt("Pour aller plus loin")}
+  ${srcList(c.sources)}
+  ${pnNav(i)}`;
+}
+
+/* ============================================================
+   13. VUES RESSOURCES ET 404
+   ============================================================ */
+const RES_ITEMS = [
+  { r: "#/ressources/bibliotheque", t: "Bibliothèque documentaire", d: "Les huit natures de sources utilisées, et ce qu'on peut leur demander." },
+  { r: "#/ressources/glossaire", t: "Glossaire", d: "De l'asiento à la sodade : dix-huit mots pour circuler, avec recherche." },
+  { r: "#/ressources/faq", t: "Questions fréquentes", d: "Les questions que les visiteurs posent le plus souvent." },
+  { r: "#/ressources/idees", t: "Idées reçues", d: "Huit affirmations passées au crible : faux, nuance ou mythe." },
+  { r: "#/ressources/methode", t: "Comment travaillent les historiens ?", d: "Sources, critique, silences selon Trouillot, prudence quantitative." },
+  { r: "#/ressources/biblio", t: "Bibliographie", d: "Douze références pour prolonger la visite, avec leur nature." }
+];
+
+function crumbsRes(leaf) {
+  return crumbs(`<a href="#/">Accueil</a> · <a href="#/ressources">Ressources</a>${leaf ? " · " + leaf : ""}`);
+}
+
+function vueRessources() {
+  return `
+  ${crumbs(`<a href="#/">Accueil</a> · Salle VII · Ressources`)}
+  <p class="kicker">Salle VII · Ressources</p>
+  <h1 class="page-title">Les outils du visiteur</h1>
+  <p class="sub">Tout ce qui sert à vérifier, comprendre et prolonger : la salle des machines de l'exposition.</p>
+  <div class="grid3" style="margin-top:1.2rem">
+    ${RES_ITEMS.map(x => `<a class="card" href="${x.r}" style="text-decoration:none;color:inherit">
+      <h3>${x.t}</h3><p class="small">${x.d}</p>
+    </a>`).join("")}
+  </div>`;
+}
+
+function vueBibliotheque() {
+  const rows = [
+    ["archive", "Documents produits par les acteurs de l'époque : chartes, registres fiscaux et portuaires, correspondances. Précieux et partiaux : ils voient le monde depuis l'administration."],
+    ["chronique", "Récits de voyage et chroniques (Cadamosto, Valentim Fernandes). Riches en détails, à croiser : leurs auteurs racontent aussi pour plaire ou justifier."],
+    ["universitaire", "Livres et articles de la recherche, évalués par les pairs. C'est l'ossature de l'exposition ; les travaux engagés y sont cités comme jalons du débat."],
+    ["loi", "Traités, édits, codes et décrets. Ils disent la norme, pas la pratique : entre le texte et le terrain, l'écart est souvent l'objet même de l'histoire."],
+    ["stat", "Bases de données et estimations (SlaveVoyages, recensements). Elles donnent des ordres de grandeur ; leurs notices méthodologiques font partie de la lecture."],
+    ["patrimoine", "Dossiers UNESCO, musées, mémoriaux. Ils documentent et, en même temps, fabriquent de la mémoire : à lire aussi comme des choix."],
+    ["presse", "Enquêtes et couvertures journalistiques. Utiles pour les débats contemporains (réparations, commémorations), avec la prudence d'usage."],
+    ["temoignage", "Récits de première main et traditions orales. Rares du côté des personnes déportées, d'autant plus précieux, et à lire avec leur contexte de production."]
+  ];
+  return `
+  ${crumbsRes("Bibliothèque documentaire")}
+  <p class="kicker">Ressources</p>
+  <h1 class="page-title">Bibliothèque documentaire</h1>
+  <p class="sub">Chaque affirmation de l'exposition renvoie à la nature de ses sources par une étiquette. Voici ce que chaque nature peut, et ne peut pas, nous dire.</p>
+  ${rows.map(r => `<div class="card" style="margin:.7rem 0"><p style="margin:.1rem 0">${bs(r[0])}</p><p class="small" style="margin:.45rem 0 0">${r[1]}</p></div>`).join("")}
+  <div class="btnrow"><a class="btn" href="#/ressources/biblio">Voir la bibliographie</a></div>`;
+}
+
+function glossItems(q) {
+  const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const list = q ? GLOSSAIRE.filter(g => norm(g.mot + " " + g.def).includes(norm(q))) : GLOSSAIRE;
+  if (!list.length) return `<p class="small">Aucune entrée ne correspond à cette recherche.</p>`;
+  return `<dl class="gloss">${list.map(g => `<dt>${g.mot}</dt><dd>${g.def}</dd>`).join("")}</dl>`;
+}
+
+function vueGlossaire() {
+  return `
+  ${crumbsRes("Glossaire")}
+  <p class="kicker">Ressources</p>
+  <h1 class="page-title">Glossaire</h1>
+  <p class="sub">Dix-huit mots pour circuler dans l'exposition. La recherche filtre les entrées et leurs définitions.</p>
+  <input class="search" id="glosSearch" type="search" placeholder="Rechercher un mot (ex. panos, escale, papiamento)" aria-label="Rechercher dans le glossaire">
+  <div id="glosList">${glossItems("")}</div>`;
+}
+
+function vueFaq() {
+  return `
+  ${crumbsRes("Questions fréquentes")}
+  <p class="kicker">Ressources</p>
+  <h1 class="page-title">Questions fréquentes</h1>
+  <p class="sub">Les questions les plus posées à l'entrée de l'exposition, et nos réponses en l'état des sources.</p>
+  ${FAQ.map(f => `<details class="card"><summary>${f.q}</summary><p>${f.a}</p></details>`).join("")}`;
+}
+
+function vueIdees() {
+  return `
+  ${crumbsRes("Idées reçues")}
+  <p class="kicker">Ressources</p>
+  <h1 class="page-title">Idées reçues</h1>
+  <p class="sub" id="verdicts">Huit affirmations souvent entendues, passées au crible. Les verdicts (faux, nuance, mythe) sont distincts des tampons : le verdict juge l'affirmation, le tampon qualifie l'état du savoir mobilisé pour la juger.</p>
+  <div class="legend">
+    <span><span class="verdict faux">Faux</span> contredit par les sources</span>
+    <span><span class="verdict nuance">Nuance</span> vrai et faux à la fois, selon le sens</span>
+    <span><span class="verdict mythe">Mythe</span> repose sur une idée fausse du sujet</span>
+  </div>
+  ${IDEES.map(x => `<div class="card idee">
+    <div class="head"><span class="verdict ${x.v}">${x.v}</span>${stamp(x.n)}</div>
+    <p class="q">« ${x.i} »</p>
+    <p class="r">${x.r}</p>
+  </div>`).join("")}`;
+}
+
+function vueMethode() {
+  return `
+  ${crumbsRes("Méthode")}
+  <p class="kicker">Ressources</p>
+  <h1 class="page-title">Comment travaillent les historiens ?</h1>
+  <div class="prose">
+    <p class="lead">Quatre gestes de méthode traversent cette exposition. Les voici à découvert, pour que chacun puisse vérifier, contester et prolonger.</p>
+  </div>
+  ${bt("1 · Partir des sources, toutes partiales")}
+  <div class="prose"><p>Il n'existe pas de source neutre : une charte royale défend la couronne, un registre fiscal compte ce qui rapporte, un récit de voyage veut plaire. Le métier consiste à croiser des sources de natures différentes (voir la <a href="#/ressources/bibliotheque">bibliothèque documentaire</a>) et à faire dire à chacune ce qu'elle peut dire.</p></div>
+  ${bt("2 · Écouter les silences")}
+  <div class="prose" id="trouillot">
+    <p>Michel-Rolph Trouillot (Silencing the Past, 1995) distingue quatre moments où le silence s'installe : la création des faits (qui peut laisser une trace ?), la création des archives (que conserve-t-on ?), la création des récits (que raconte-t-on ?) et la création rétrospective de l'histoire (que commémore-t-on ?). La traite atlantique en est le cas d'école : des millions de vies, presque aucune voix directe. Toute l'exposition est construite avec cette grille.</p>
+  </div>
+  ${bt("3 · Quantifier avec prudence")}
+  <div class="prose"><p>Les chiffres cités ici (déportations, mortalité, populations) sortent d'estimations construites : bases de données, extrapolations, débats de méthode. Nous les donnons en ordres de grandeur arrondis, avec leur source, et nous signalons les fourchettes quand elles sont larges. Un chiffre sans méthode n'est pas une information.</p></div>
+  ${bt("4 · Situer les débats, y compris engagés")}
+  <div class="prose"><p>Les grands livres engagés (James 1938, Williams 1944, Glissant 1981) ont ouvert des questions que la recherche travaille encore. Nous les citons comme jalons et objets du débat : les mentionner n'est pas trancher, les ignorer serait appauvrir. Quand la discussion reste ouverte, le tampon ≈ le dit explicitement.</p></div>
+  ${legendStrip()}
+  <div class="btnrow">
+    <a class="btn solid" href="#/ressources/biblio">Vers la bibliographie</a>
+    <a class="btn" href="#charte-tampons">Revoir la charte des tampons</a>
+  </div>`;
+}
+
+function vueBiblio() {
+  return `
+  ${crumbsRes("Bibliographie")}
+  <p class="kicker">Ressources</p>
+  <h1 class="page-title">Bibliographie</h1>
+  <p class="sub">Douze références pour prolonger la visite. L'étiquette indique la nature de chaque source ; la phrase, ce qu'on peut lui demander.</p>
+  <ul class="srclist">
+    ${BIBLIO.map(b => `<li style="margin:.8rem 0">${bs(b[0])} <strong style="color:var(--text-main)">${b[1]}</strong><br><span class="small">${b[2]}</span></li>`).join("")}
+  </ul>`;
+}
+
+function vue404() {
+  return `
+  ${crumbs(`<a href="#/">Accueil</a> · Salle introuvable`)}
+  <p class="kicker">Erreur</p>
+  <h1 class="page-title">Salle introuvable</h1>
+  <p class="sub">Cette adresse ne correspond à aucune salle de l'exposition. Comme dans les archives : ce qui manque a aussi son histoire, mais ici c'est plus simplement une faute de frappe ou un lien périmé.</p>
+  <div class="btnrow">
+    <a class="btn solid" href="#/">Retour à l'accueil</a>
+    <a class="btn" href="#/themes">Voir les chapitres</a>
+  </div>`;
+}
+
+/* ============================================================
+   14. ROUTEUR ET NAVIGATION
+   ============================================================ */
+const app = document.getElementById("app");
+const raf = window.requestAnimationFrame ? window.requestAnimationFrame.bind(window) : function (f) { setTimeout(f, 16); };
+let currentPath = null;
+
+function safeScrollTop() { try { window.scrollTo({ top: 0 }); } catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} } }
+function safeScrollTo(el) { if (el && el.scrollIntoView) { try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { el.scrollIntoView(); } } }
+
+function render(path) {
+  const seg = path.split("/").filter(Boolean);
+  let html;
+  if (seg.length === 0) html = vueAccueil();
+  else if (seg[0] === "ouverture") html = vueOuverture();
+  else if (seg[0] === "introduction") html = vueIntroduction();
+  else if (seg[0] === "chronologie") html = (!seg[1] || CHRONO_CATS[seg[1]]) ? vueChronologie(seg[1] || "") : vue404();
+  else if (seg[0] === "carte") html = (!seg[1] || TERRITOIRES.some(t => t.id === seg[1])) ? vueCarte(seg[1] || "") : vue404();
+  else if (seg[0] === "route") html = vueRoute();
+  else if (seg[0] === "themes") html = seg[1] ? vueTheme(seg[1]) : vueThemes();
+  else if (seg[0] === "ressources") {
+    if (!seg[1]) html = vueRessources();
+    else if (seg[1] === "bibliotheque") html = vueBibliotheque();
+    else if (seg[1] === "glossaire") html = vueGlossaire();
+    else if (seg[1] === "faq") html = vueFaq();
+    else if (seg[1] === "idees") html = vueIdees();
+    else if (seg[1] === "methode") html = vueMethode();
+    else if (seg[1] === "biblio") html = vueBiblio();
+    else html = vue404();
+  }
+  else html = vue404();
+  app.innerHTML = html;
+  currentPath = path;
+  safeScrollTop();
+  afterRender(path, seg);
+}
+
+function afterRender(path, seg) {
+  if (seg[0] === "themes" && seg[1] === "escale-negriere") initChartDebarq();
+  const gs = document.getElementById("glosSearch");
+  if (gs) gs.addEventListener("input", function () {
+    const box = document.getElementById("glosList");
+    if (box) box.innerHTML = glossItems(gs.value || "");
+  });
+  const key = seg[0] || "";
+  document.querySelectorAll("[data-nav]").forEach(a => {
+    const on = a.getAttribute("data-nav") === key;
+    a.classList.toggle("on", on);
+    if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  closeMenu();
+}
+
+function onHash() {
+  const h = location.hash || "#/";
+  if (h.startsWith("#/")) { render(h.slice(2)); return; }
+  const id = h.slice(1);
+  if (!id) { render(""); return; }
+  const el = document.getElementById(id);
+  if (el) { safeScrollTo(el); return; }
+  const parent = ANCHOR_MAP[id];
+  if (parent !== void 0) {
+    render(parent);
+    raf(function () { safeScrollTo(document.getElementById(id)); });
+  }
+}
+window.addEventListener("hashchange", onHash);
+
+/* Mega menu */
+const menuBtn = document.getElementById("menuBtn");
+const menuClose = document.getElementById("menuClose");
+const megaMenu = document.getElementById("megaMenu");
+function openMenu() { document.body.classList.add("menu-open"); menuBtn.setAttribute("aria-expanded", "true"); }
+function closeMenu() { document.body.classList.remove("menu-open"); menuBtn.setAttribute("aria-expanded", "false"); }
+menuBtn.addEventListener("click", function () {
+  document.body.classList.contains("menu-open") ? closeMenu() : openMenu();
+});
+menuClose.addEventListener("click", closeMenu);
+megaMenu.addEventListener("click", function (e) {
+  const a = e.target.closest ? e.target.closest("a") : null;
+  if (a) closeMenu();
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") { closeMenu(); fab.classList.remove("open"); fabBtn.setAttribute("aria-expanded", "false"); }
+});
+
+/* FAB légende */
+const fab = document.getElementById("fab");
+const fabBtn = document.getElementById("fabBtn");
+fabBtn.addEventListener("click", function () {
+  const open = fab.classList.toggle("open");
+  fabBtn.setAttribute("aria-expanded", open ? "true" : "false");
+});
+
+/* Remplissage du mega menu */
+document.getElementById("menuChapitres").innerHTML =
+  CHAPITRES.map((c, i) => `<li><a href="#/themes/${c.id}">${ROM[i]} · ${c.titre}</a></li>`).join("");
+document.getElementById("menuLegend").innerHTML = legendStrip();
+
+/* Accès de test et démarrage */
+window.__app = { render: render, onHash: onHash, path: function () { return currentPath; } };
+onHash();
+</script>
+</body>
+</html>
